@@ -61,7 +61,7 @@ class Terminal {
 
     // Convert markdown-style bold to styled spans
     const formatted = text.replace(/\*\*(.+?)\*\*/g, '<span class="room-name">$1</span>');
-    line.textContent = formatted;
+    line.innerHTML = formatted;
 
     this.output.appendChild(line);
     this.scrollToBottom();
