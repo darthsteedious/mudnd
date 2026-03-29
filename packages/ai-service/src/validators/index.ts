@@ -61,15 +61,34 @@ export {
 
 export {
   StoryArcAgent,
+  type StoryEvent,
+  type StoryArc,
+  type NPCMemory,
+  type Interaction,
+  type QuestProgress,
+  type ObjectiveProgress,
+  type LocationState,
   type StoryArcCheck,
+  type StoryIssueType,
+  type StoryIssue,
   type StoryArcResult,
+  type StoryEventType,
 } from './StoryArcAgent';
 
 export {
   WorldStateAgent,
+  type WorldState,
   type WorldStateCheck,
   type WorldStateResult,
-  type WorldState,
+  type WorldChange,
+  type LocationState,
+  type LocationChange,
+  type NPCState,
+  type ItemState,
+  type QuestState,
+  type GameTime,
+  type GameEvent,
+  type ValidationIssue as WorldStateValidationIssue,
 } from './WorldStateAgent';
 
 export {
