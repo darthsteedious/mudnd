@@ -10,8 +10,8 @@ export * from './skills';
 // Combat module
 export * from './combat';
 
-// Spells module (to be implemented)
-// export * from './spells';
+// Spells module
+export * from './spells';
 
 // Equipment module (to be implemented)
 // export * from './equipment';
