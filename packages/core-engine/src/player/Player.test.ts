@@ -59,4 +59,33 @@ describe('Player', () => {
 
     expect(canAdd).toBe(false);
   });
+
+  it('should serialize to data', () => {
+    const player = new Player({ id: 'player-1', name: 'Aragorn' });
+    player.setCurrentRoom('room-1');
+    player.addItemToInventory({ id: 'item-1', name: 'Sword', description: 'Blade', takeable: true });
+
+    const data = player.toData();
+
+    expect(data.id).toBe('player-1');
+    expect(data.name).toBe('Aragorn');
+    expect(data.currentRoomId).toBe('room-1');
+    expect(data.inventory.items).toHaveLength(1);
+    expect(data.inventory.capacity).toBe(100);
+  });
+
+  it('should deserialize from data', () => {
+    const originalPlayer = new Player({ id: 'player-1', name: 'Aragorn' });
+    originalPlayer.setCurrentRoom('room-1');
+    originalPlayer.addItemToInventory({ id: 'item-1', name: 'Sword', description: 'Blade', takeable: true });
+
+    const data = originalPlayer.toData();
+    const restoredPlayer = Player.fromData(data);
+
+    expect(restoredPlayer.id).toBe('player-1');
+    expect(restoredPlayer.name).toBe('Aragorn');
+    expect(restoredPlayer.currentRoomId).toBe('room-1');
+    expect(restoredPlayer.inventory.items).toHaveLength(1);
+    expect(restoredPlayer.inventory.items[0].name).toBe('Sword');
+  });
 });

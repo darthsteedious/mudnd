@@ -30,6 +30,10 @@ export class Player {
     this.currentRoomId = roomId;
   }
 
+  /**
+   * Adds an item to the player's inventory.
+   * Note: Does not enforce capacity. Use canAddItem() to check before adding.
+   */
   addItemToInventory(item: Item): void {
     this.inventory.items.push(item);
   }
@@ -70,11 +74,16 @@ export class Player {
   }
 
   static fromData(data: PlayerData): Player {
-    return new Player({
+    const player = new Player({
       id: data.id,
       name: data.name,
-      currentRoomId: data.currentRoomId,
+      currentRoomId: data.currentRoomId || null,
       inventoryCapacity: data.inventory.capacity
     });
+
+    // Restore inventory items
+    data.inventory.items.forEach(item => player.addItemToInventory(item));
+
+    return player;
   }
 }
