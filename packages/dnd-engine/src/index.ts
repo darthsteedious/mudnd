@@ -1,8 +1,8 @@
 // Dice module
 export * from './dice';
 
-// Character module (to be implemented)
-// export * from './character';
+// Character module
+export * from './character';
 
 // Skills module (to be implemented)
 // export * from './skills';
