@@ -99,6 +99,16 @@ describe('Room', () => {
     expect(exit).toBeUndefined();
   });
 
+  it('should replace existing exit in same direction', () => {
+    const room = new Room({ id: 'room-1', name: 'Tavern', description: '' });
+    room.addExit({ direction: 'north', targetRoomId: 'room-2', description: 'First exit' });
+    room.addExit({ direction: 'north', targetRoomId: 'room-3', description: 'Second exit' });
+
+    expect(room.exits).toHaveLength(1);
+    expect(room.getExit('north')?.targetRoomId).toBe('room-3');
+    expect(room.getExit('north')?.description).toBe('Second exit');
+  });
+
   it('should add an NPC', () => {
     const room = new Room({ id: 'room-1', name: 'Tavern', description: '' });
     const npc: NPC = { id: 'npc-1', name: 'Bartender', description: 'A friendly bartender' };

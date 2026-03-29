@@ -28,6 +28,11 @@ export class Room {
   }
 
   addExit(exit: Exit): void {
+    // Remove existing exit in this direction if it exists
+    const existingIndex = this.exits.findIndex(e => e.direction === exit.direction);
+    if (existingIndex !== -1) {
+      this.exits.splice(existingIndex, 1);
+    }
     this.exits.push(exit);
   }
 

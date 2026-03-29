@@ -1,4 +1,5 @@
 import { Room } from './Room';
+import type { Direction } from '@mudnd/shared';
 
 export class World {
   readonly id: string;
@@ -25,7 +26,7 @@ export class World {
 
   connectRooms(
     fromRoomId: string,
-    direction: string,
+    direction: string,  // Allow custom directions beyond standard Direction
     toRoomId: string,
     bidirectional: boolean = true
   ): void {
@@ -36,11 +37,13 @@ export class World {
       throw new Error(`Room not found: ${fromRoomId} or ${toRoomId}`);
     }
 
-    fromRoom.addExit({ direction: direction as any, targetRoomId: toRoomId });
+    // Cast is safe: Exit.direction accepts Direction, but custom directions
+    // (e.g., "portal", "enter") are valid for game flexibility
+    fromRoom.addExit({ direction: direction as Direction, targetRoomId: toRoomId });
 
     if (bidirectional) {
       const oppositeDirection = this.getOppositeDirection(direction);
-      toRoom.addExit({ direction: oppositeDirection as any, targetRoomId: fromRoomId });
+      toRoom.addExit({ direction: oppositeDirection as Direction, targetRoomId: fromRoomId });
     }
   }
 
