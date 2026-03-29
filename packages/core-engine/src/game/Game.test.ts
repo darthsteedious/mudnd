@@ -69,4 +69,43 @@ describe('Game', () => {
     expect(game.commandHistory[0]).toBe('look');
     expect(game.commandHistory[1]).toBe('help');
   });
+
+  it('should pause and resume game state', () => {
+    const tavern = new Room({ id: 'room-1', name: 'Tavern', description: '' });
+    const world = new World('world-1', 'Test World', [tavern]);
+    const player = new Player({ id: 'player-1', name: 'Aragorn' });
+    const game = new Game(world, player);
+
+    expect(game.state).toBe('playing');
+
+    game.pause();
+    expect(game.state).toBe('menu');
+
+    game.resume();
+    expect(game.state).toBe('playing');
+  });
+
+  it('should set state to menu on quit command', () => {
+    const world = new World('world-1', 'Test World', []);
+    const player = new Player({ id: 'player-1', name: 'Aragorn' });
+    const game = new Game(world, player);
+
+    const result = game.processCommand('quit');
+
+    expect(result.success).toBe(true);
+    expect(result.message).toBe('Goodbye!');
+    expect(game.state).toBe('menu');
+  });
+
+  it('should restart game with start method', () => {
+    const world = new World('world-1', 'Test World', []);
+    const player = new Player({ id: 'player-1', name: 'Aragorn' });
+    const game = new Game(world, player);
+
+    game.pause();
+    expect(game.state).toBe('menu');
+
+    game.start();
+    expect(game.state).toBe('playing');
+  });
 });
