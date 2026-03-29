@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { AbilityScores, Ability } from './AbilityScores';
+import { AbilityScores } from './AbilityScores';
 
 describe('AbilityScores', () => {
   it('should create ability scores with default values', () => {
@@ -42,6 +42,18 @@ describe('AbilityScores', () => {
     const scores = new AbilityScores();
     scores.setScore('strength', 16);
     expect(scores.getScore('strength')).toBe(16);
+  });
+
+  it('should throw error for score below 1', () => {
+    const scores = new AbilityScores();
+    expect(() => scores.setScore('strength', 0)).toThrow('Ability score must be at least 1');
+    expect(() => scores.setScore('strength', -5)).toThrow('Ability score must be at least 1');
+  });
+
+  it('should throw error for score above 30', () => {
+    const scores = new AbilityScores();
+    expect(() => scores.setScore('strength', 31)).toThrow('Ability score cannot exceed 30');
+    expect(() => scores.setScore('strength', 100)).toThrow('Ability score cannot exceed 30');
   });
 
   it('should iterate over all abilities', () => {
