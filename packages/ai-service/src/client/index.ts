@@ -16,4 +16,9 @@ export {
   type ModelInfo,
 } from './OllamaClient';
 
-export { default } from './OllamaClient';
+export {
+  ModelSelector,
+  type TaskType,
+  type ModelConfig,
+  type ModelSelectorOptions,
+} from './ModelSelector';
