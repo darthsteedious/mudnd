@@ -25,3 +25,6 @@ export {
   type ChatOptions,
   type ModelInfo,
 } from './client/index.js';
+
+// Prompt Templates
+export * from './prompts/index.js';
