@@ -17,6 +17,7 @@
   },
   "references": [
     { "path": "./packages/shared" },
+    { "path": "./packages/ai-service" },
     { "path": "./packages/core-engine" },
     { "path": "./packages/dnd-engine" },
     { "path": "./packages/cli-client" },
