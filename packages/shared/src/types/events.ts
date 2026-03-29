@@ -1,3 +1,5 @@
+import { generateId } from '../utils/id';
+
 export type EventType =
   | 'player:move'
   | 'player:look'
@@ -31,8 +33,4 @@ export function createEvent<P>(type: EventType | string, payload: P): GameEvent<
     payload,
     timestamp: new Date()
   };
-}
-
-function generateId(): string {
-  return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 }
