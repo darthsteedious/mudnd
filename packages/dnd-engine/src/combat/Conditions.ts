@@ -158,9 +158,9 @@ const CONDITION_DEFINITIONS: Record<ConditionType, Omit<Condition, 'type' | 'lev
   },
   invisible: {
     attackDisadvantage: false,
-    attackAdvantage: false,
-    defenseAdvantage: true,
-    defenseDisadvantage: false,
+    attackAdvantage: true, // Invisible creatures have advantage on attacks
+    defenseAdvantage: false,
+    defenseDisadvantage: true, // Attacks against have disadvantage
     savingThrowDisadvantage: false,
     speedZero: false,
     cantTakeActions: false,
@@ -177,7 +177,7 @@ const CONDITION_DEFINITIONS: Record<ConditionType, Omit<Condition, 'type' | 'lev
     savingThrowDisadvantage: false,
     speedZero: false,
     cantTakeActions: true,
-    cantMove: false,
+    cantMove: true, // Per PHB: can't move
     cantSpeak: false,
     cantTakeReactions: true,
     isDead: false,
@@ -190,8 +190,8 @@ const CONDITION_DEFINITIONS: Record<ConditionType, Omit<Condition, 'type' | 'lev
     savingThrowDisadvantage: false,
     speedZero: false,
     cantTakeActions: true,
-    cantMove: false,
-    cantSpeak: false,
+    cantMove: true, // Per PHB: can't move
+    cantSpeak: true, // Per PHB: can't speak
     cantTakeReactions: true,
     isDead: false,
   },
@@ -242,7 +242,7 @@ const CONDITION_DEFINITIONS: Record<ConditionType, Omit<Condition, 'type' | 'lev
     savingThrowDisadvantage: false,
     speedZero: false,
     cantTakeActions: true,
-    cantMove: false,
+    cantMove: true, // Per PHB: can't move
     cantSpeak: false,
     cantTakeReactions: true,
     isDead: false,
@@ -255,8 +255,8 @@ const CONDITION_DEFINITIONS: Record<ConditionType, Omit<Condition, 'type' | 'lev
     savingThrowDisadvantage: false,
     speedZero: false,
     cantTakeActions: true,
-    cantMove: false,
-    cantSpeak: false,
+    cantMove: true, // Per PHB: can't move
+    cantSpeak: true, // Per PHB: can't speak
     cantTakeReactions: true,
     isDead: false,
   },

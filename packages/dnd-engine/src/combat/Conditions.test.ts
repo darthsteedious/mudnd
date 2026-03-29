@@ -159,8 +159,61 @@ describe('Conditions', () => {
       conditions.addCondition('invisible');
       const condition = conditions.getCondition('invisible');
 
-      expect(condition?.attackAdvantage).toBe(false); // Actually attacks have advantage per PHB
-      expect(condition?.defenseAdvantage).toBe(true); // Attacks against have disadvantage
+      // Per PHB: Invisible creatures have advantage on attacks
+      expect(condition?.attackAdvantage).toBe(true);
+      // Per PHB: Attacks against invisible creatures have disadvantage
+      expect(condition?.defenseDisadvantage).toBe(true);
+      expect(condition?.defenseAdvantage).toBe(false);
+    });
+
+    it('paralyzed condition should have correct effects', () => {
+      const conditions = new Conditions();
+
+      conditions.addCondition('paralyzed');
+      const condition = conditions.getCondition('paralyzed');
+
+      expect(condition?.defenseAdvantage).toBe(true); // Attacks against have advantage
+      expect(condition?.cantTakeActions).toBe(true);
+      expect(condition?.cantMove).toBe(true); // Per PHB: can't move
+      expect(condition?.cantTakeReactions).toBe(true);
+    });
+
+    it('petrified condition should have correct effects', () => {
+      const conditions = new Conditions();
+
+      conditions.addCondition('petrified');
+      const condition = conditions.getCondition('petrified');
+
+      expect(condition?.defenseAdvantage).toBe(true); // Attacks against have advantage
+      expect(condition?.cantTakeActions).toBe(true);
+      expect(condition?.cantMove).toBe(true); // Per PHB: can't move
+      expect(condition?.cantSpeak).toBe(true); // Per PHB: can't speak
+      expect(condition?.cantTakeReactions).toBe(true);
+    });
+
+    it('stunned condition should have correct effects', () => {
+      const conditions = new Conditions();
+
+      conditions.addCondition('stunned');
+      const condition = conditions.getCondition('stunned');
+
+      expect(condition?.defenseAdvantage).toBe(true); // Attacks against have advantage
+      expect(condition?.cantTakeActions).toBe(true);
+      expect(condition?.cantMove).toBe(true); // Per PHB: can't move
+      expect(condition?.cantTakeReactions).toBe(true);
+    });
+
+    it('unconscious condition should have correct effects', () => {
+      const conditions = new Conditions();
+
+      conditions.addCondition('unconscious');
+      const condition = conditions.getCondition('unconscious');
+
+      expect(condition?.defenseAdvantage).toBe(true); // Attacks against have advantage
+      expect(condition?.cantTakeActions).toBe(true);
+      expect(condition?.cantMove).toBe(true); // Per PHB: can't move
+      expect(condition?.cantSpeak).toBe(true); // Per PHB: can't speak
+      expect(condition?.cantTakeReactions).toBe(true);
     });
 
     it('exhaustion should track level', () => {
@@ -226,7 +279,7 @@ describe('Conditions', () => {
     it('should return true if any condition grants defense advantage', () => {
       const conditions = new Conditions();
 
-      conditions.addCondition('invisible');
+      conditions.addCondition('paralyzed');
       expect(conditions.hasDefenseAdvantage()).toBe(true);
     });
 
@@ -243,6 +296,13 @@ describe('Conditions', () => {
       const conditions = new Conditions();
 
       conditions.addCondition('prone');
+      expect(conditions.hasDefenseDisadvantage()).toBe(true);
+    });
+
+    it('should return true for invisible condition', () => {
+      const conditions = new Conditions();
+
+      conditions.addCondition('invisible');
       expect(conditions.hasDefenseDisadvantage()).toBe(true);
     });
   });
