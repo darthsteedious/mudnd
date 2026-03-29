@@ -11,5 +11,17 @@
  * - Content generation (rooms, quests, items, NPCs)
  */
 
-// Placeholder export - implementation to be added
-export {};
+// Ollama Client
+export {
+  OllamaClient,
+  OllamaError,
+  type OllamaClientOptions,
+  type GenerateRequest,
+  type GenerateResponse,
+  type GenerateOptions,
+  type ChatRequest,
+  type ChatResponse,
+  type ChatMessage,
+  type ChatOptions,
+  type ModelInfo,
+} from './client/index.js';
