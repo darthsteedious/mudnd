@@ -7,8 +7,8 @@ export * from './character';
 // Skills module
 export * from './skills';
 
-// Combat module (to be implemented)
-// export * from './combat';
+// Combat module
+export * from './combat';
 
 // Spells module (to be implemented)
 // export * from './spells';
