@@ -22,3 +22,11 @@ export {
   type ModelConfig,
   type ModelSelectorOptions,
 } from './ModelSelector';
+
+export {
+  PromptBuilder,
+  type FewShotExample,
+  type PromptTemplate,
+  type BuildPromptOptions,
+  type BuiltPrompt,
+} from './PromptBuilder';
