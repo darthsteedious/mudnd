@@ -4,8 +4,8 @@ export * from './dice';
 // Character module
 export * from './character';
 
-// Skills module (to be implemented)
-// export * from './skills';
+// Skills module
+export * from './skills';
 
 // Combat module (to be implemented)
 // export * from './combat';
