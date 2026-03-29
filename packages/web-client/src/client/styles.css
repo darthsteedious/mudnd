@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1a1a2e;
+  color: #eee;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#terminal-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #16213e;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#output {
+  height: 70vh;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: #0f0f23;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+#output .line {
+  margin-bottom: 2px;
+}
+
+#output .error {
+  color: #ff6b6b;
+}
+
+#output .success {
+  color: #51cf66;
+}
+
+#output .info {
+  color: #74c0fc;
+}
+
+#output .room-name {
+  color: #4dabf7;
+  font-weight: bold;
+}
+
+#input-line {
+  display: flex;
+  align-items: center;
+  background-color: #0f0f23;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.prompt {
+  color: #51cf66;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+#input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #eee;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+
+#input::placeholder {
+  color: #666;
+}
