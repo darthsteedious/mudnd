@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { resolve } from 'path';
 
 export default defineConfig({
   test: {
@@ -10,6 +11,14 @@ export default defineConfig({
       reporter: ['text', 'json', 'html'],
       include: ['packages/*/src/**/*.ts'],
       exclude: ['packages/*/src/**/*.test.ts']
+    }
+  },
+  resolve: {
+    alias: {
+      '@mudnd/shared': resolve(__dirname, './packages/shared/src/index.ts'),
+      '@mudnd/core-engine': resolve(__dirname, './packages/core-engine/src/index.ts'),
+      '@mudnd/cli-client': resolve(__dirname, './packages/cli-client/src/index.ts'),
+      '@mudnd/web-client': resolve(__dirname, './packages/web-client/src/index.ts')
     }
   }
 });

@@ -18,9 +18,6 @@
   "references": [
     { "path": "./packages/shared" },
     { "path": "./packages/core-engine" },
-    { "path": "./packages/dnd-engine" },
-    { "path": "./packages/ai-service" },
-    { "path": "./packages/campaigns" },
     { "path": "./packages/cli-client" },
     { "path": "./packages/web-client" }
   ]
