@@ -13,5 +13,5 @@ export * from './combat';
 // Spells module
 export * from './spells';
 
-// Equipment module (to be implemented)
-// export * from './equipment';
+// Equipment module
+export * from './equipment';
