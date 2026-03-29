@@ -1,0 +1,740 @@
+{
+  "id": "the-forgotten-realm-world",
+  "name": "The Forgotten Realm",
+  "description": "A land of ancient mysteries and stirring darkness, where heroes must rise to face an awakening evil",
+  "version": "1.0.0",
+  "regions": [
+    {
+      "id": "westhaven-valley",
+      "name": "Westhaven Valley",
+      "description": "A peaceful valley at the edge of the known world, now troubled by mysterious disappearances and creeping shadows",
+      "type": "temperate-valley",
+      "climate": "mild",
+      "danger": {
+        "level": 1,
+        "description": "Mostly safe, but the forest edge is increasingly dangerous"
+      },
+      "locations": [
+        "westhaven-town",
+        "old-mill",
+        "shadow-forest"
+      ],
+      "encounters": [
+        {
+          "id": "enc-wolf-pack",
+          "name": "Wolf Pack",
+          "description": "A pack of wolves driven from the forest by shadows",
+          "difficulty": "easy",
+          "creatures": ["wolf-x3"],
+          "triggerCondition": "random-night",
+          "location": "westhaven-surroundings"
+        },
+        {
+          "id": "enc-shadow-vermin",
+          "name": "Shadow Vermin",
+          "description": "Corrupted rats from the old mill",
+          "difficulty": "easy",
+          "creatures": ["shadow-rat-x5"],
+          "triggerCondition": "old-mill-interior",
+          "location": "old-mill"
+        },
+        {
+          "id": "enc-forest-scout",
+          "name": "Forest Scout",
+          "description": "A shadow creature scouting the valley",
+          "difficulty": "medium",
+          "creatures": ["shadow-scout-x1"],
+          "triggerCondition": "random-night-forest-edge",
+          "location": "shadow-forest-edge"
+        }
+      ],
+      "poi": [
+        {
+          "id": "poi-valley-well",
+          "name": "The Ancient Well",
+          "description": "A dried-up well at the valley's center, rumored to connect to deeper caves"
+        },
+        {
+          "id": "poi-farmers-fields",
+          "name": "Farmer's Fields",
+          "description": "Abandoned farms on the forest edge, their owners among the missing"
+        }
+      ]
+    },
+    {
+      "id": "crystal-mountains",
+      "name": "Crystal Mountains",
+      "description": "Majestic peaks veined with magical crystals, hiding ancient secrets and a forgotten prison",
+      "type": "mountain-range",
+      "climate": "cold-high-altitude",
+      "danger": {
+        "level": 3,
+        "description": "Mountain hazards and ancient guardians pose significant danger"
+      },
+      "locations": [
+        "crystal-caves",
+        "mountain-pass"
+      ],
+      "encounters": [
+        {
+          "id": "enc-crystal-golem",
+          "name": "Crystal Guardian",
+          "description": "Animated crystals protecting the cave entrance",
+          "difficulty": "hard",
+          "creatures": ["crystal-golem-x1"],
+          "triggerCondition": "crystal-caves-entrance",
+          "location": "crystal-caves"
+        },
+        {
+          "id": "enc-echo-creature",
+          "name": "Echo Creature",
+          "description": "Living reflections spawned by the crystals",
+          "difficulty": "medium",
+          "creatures": ["echo-creature-x2"],
+          "triggerCondition": "random-crystal-chamber",
+          "location": "crystal-caves"
+        },
+        {
+          "id": "enc-mountain-hazard",
+          "name": "Mountain Hazard",
+          "description": "A rockslide or frozen path",
+          "difficulty": "medium",
+          "creatures": [],
+          "triggerCondition": "random-mountain-travel",
+          "location": "mountain-pass",
+          "hazard": true
+        }
+      ],
+      "poi": [
+        {
+          "id": "poi-crystal-peak",
+          "name": "Highest Crystal Peak",
+          "description": "The tallest peak, where the seal's power originates"
+        },
+        {
+          "id": "poi-abandoned-mine",
+          "name": "Abandoned Mine",
+          "description": "An old mine entrance, collapsed decades ago"
+        }
+      ]
+    },
+    {
+      "id": "shadow-marsh",
+      "name": "Shadow Marsh",
+      "description": "A corrupted wetland surrounding the Shadow Temple, where light fears to tread",
+      "type": "corrupted-marsh",
+      "climate": "cold-damp",
+      "danger": {
+        "level": 4,
+        "description": "Corrupted creatures and environmental hazards make this region deadly"
+      },
+      "locations": [
+        "shadow-temple",
+        "marsh-edge"
+      ],
+      "encounters": [
+        {
+          "id": "enc-shadow-lurker",
+          "name": "Shadow Lurker",
+          "description": "Ambushing shadows that strike from darkness",
+          "difficulty": "medium",
+          "creatures": ["shadow-lurker-x3"],
+          "triggerCondition": "random-marsh-travel",
+          "location": "shadow-marsh"
+        },
+        {
+          "id": "enc-bound-souls",
+          "name": "Bound Souls",
+          "description": "Tormented spirits bound to the temple",
+          "difficulty": "hard",
+          "creatures": ["bound-soul-x4"],
+          "triggerCondition": "temple-approach",
+          "location": "shadow-temple"
+        },
+        {
+          "id": "enc-shadow-priest",
+          "name": "Shadow Priest",
+          "description": "A corrupted guardian of the temple",
+          "difficulty": "hard",
+          "creatures": ["shadow-priest-x1", "shadow-acolyte-x2"],
+          "triggerCondition": "temple-interior",
+          "location": "shadow-temple"
+        }
+      ],
+      "poi": [
+        {
+          "id": "poi-corrupted-spring",
+          "name": "Corrupted Spring",
+          "description": "A once-healing spring now tainted by shadow"
+        },
+        {
+          "id": "poi-lost-village",
+          "name": "Lost Village",
+          "description": "Ruins of a village consumed by the marsh"
+        }
+      ]
+    },
+    {
+      "id": "dragons-peak",
+      "name": "Dragon's Peak",
+      "description": "The highest mountain in the range, home to an ancient guardian and the final seal",
+      "type": "mountain-peak",
+      "climate": "freezing",
+      "danger": {
+        "level": 5,
+        "description": "Extreme conditions and ancient guardians - only for the most prepared"
+      },
+      "locations": [
+        "dragons-lair",
+        "peak-summit"
+      ],
+      "encounters": [
+        {
+          "id": "enc-stone-guardian",
+          "name": "Stone Guardian",
+          "description": "Ancient constructs guarding the path to Valdrelth",
+          "difficulty": "hard",
+          "creatures": ["stone-guardian-x2"],
+          "triggerCondition": "peak-path",
+          "location": "dragons-lair"
+        },
+        {
+          "id": "enc-peak-elemental",
+          "name": "Peak Elemental",
+          "description": "An air elemental native to the heights",
+          "difficulty": "medium",
+          "creatures": ["air-elemental-x1"],
+          "triggerCondition": "random-peak-travel",
+          "location": "dragons-peak"
+        }
+      ],
+      "poi": [
+        {
+          "id": "poi-ancient-shrine",
+          "name": "Ancient Shrine",
+          "description": "A shrine to the old gods, still maintained by Valdrelth"
+        },
+        {
+          "id": "poi-frozen-falls",
+          "name": "Frozen Falls",
+          "description": "A waterfall frozen mid-descent, beautiful and deadly"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "westhaven-valley",
+      "to": "crystal-mountains",
+      "type": "road",
+      "travelTime": 8,
+      "description": "A winding mountain road, recently grown dangerous",
+      "encounters": ["mountain-bandit", "stranded-traveler"]
+    },
+    {
+      "from": "westhaven-valley",
+      "to": "shadow-marsh",
+      "type": "trail",
+      "travelTime": 4,
+      "description": "A corrupted path through the Shadow Forest",
+      "encounters": ["shadow-ambush", "lost-wanderer"]
+    },
+    {
+      "from": "crystal-mountains",
+      "to": "dragons-peak",
+      "type": "climb",
+      "travelTime": 6,
+      "description": "A treacherous ascent to the highest peak",
+      "encounters": ["mountain-hazard", "guardian-test"]
+    },
+    {
+      "from": "crystal-mountains",
+      "to": "shadow-marsh",
+      "type": "hidden-path",
+      "travelTime": 5,
+      "description": "A forgotten passage through the mountains",
+      "encounters": ["crystal-creature", "shadow-scout"],
+      "hidden": true,
+      "discoverRequirement": "find-hidden-path"
+    },
+    {
+      "from": "shadow-marsh",
+      "to": "dragons-peak",
+      "type": "dangerous-route",
+      "travelTime": 10,
+      "description": "The long way around, through corrupted lands",
+      "encounters": ["shadow-creature", "corrupted-beast"]
+    }
+  ],
+  "worldMap": {
+    "ascii": "\n+============================================================================+\n|                    THE FORGOTTEN REALM - WORLD MAP                          |\n+============================================================================+\n\n                         /\\\\            DRAGON'S PEAK\n                        /  \\\\           (Valdrelth's Lair)\n                       / ** \\\\          [Region Level: 5]\n                      /      \\\\            ||\n                     /  CRYSTAL \\\\          ||\n                    /  MOUNTAINS  \\\\        || 6 hours\n                   /  [Level 3]    \\\\       ||\n                  /                  \\\\     ||\n                 /====================\\\\   \\/\n                |                      |   /\\\n                |    SHADOW MARSH      |  /  \\\\ (hidden path)\n                |    [Level 4]         | / ** \\\\ (5 hours)\n                |    (Shadow Temple)   |/      \\\\<============\n                |                      |\\      /\n                \\======================/ \\\\    / CRYSTAL\n                        ||               \\\\  /  MOUNTAINS\n                        || 4 hours        \\/    [Level 3]\n                        ||                /\\\\\n                        \\/               /  \\\\ (8 hours)\n                    =============       /      \\\\<=========\n                   |             |     / **      \\\\<=========\n                   | WESTHAVEN   |    /            \\\\\\<=========\n                   | VALLEY      |   /              \\\\\\<=========\n                   | [Level 1]   |  /                \\\\<=========\n                   |             | /                  \\<=========\n                   | (Starting)  |/                    \\<=========\n                   |=============|                       \\<=========\n                        ||\n                        || Road to other lands\n                        \\/\n\n                  [**] = Corrupted/Dangerous Area\n                  [||] = Travel Routes\n                  [Level] = Recommended Character Level\n\n+============================================================================+\n|  LEGEND:                                                                   |\n|  Westhaven Valley - Starting area, peaceful valley (Level 1)              |\n|  Crystal Mountains - Mountain caves with ancient seals (Level 3)           |\n|  Shadow Marsh - Corrupted wetlands, temple approach (Level 4)              |\n|  Dragon's Peak - Ancient dragon's lair, final seal (Level 5)               |\n+============================================================================+\n",
+    "regions": {
+      "westhaven-valley": {
+        "position": { "x": 1, "y": 2 },
+        "adjacent": ["crystal-mountains", "shadow-marsh"]
+      },
+      "crystal-mountains": {
+        "position": { "x": 0, "y": 1 },
+        "adjacent": ["westhaven-valley", "dragons-peak", "shadow-marsh"]
+      },
+      "shadow-marsh": {
+        "position": { "x": 1, "y": 1 },
+        "adjacent": ["westhaven-valley", "crystal-mountains", "dragons-peak"]
+      },
+      "dragons-peak": {
+        "position": { "x": 0, "y": 0 },
+        "adjacent": ["crystal-mountains", "shadow-marsh"]
+      }
+    }
+  },
+  "rooms": {
+    "westhaven-town": {
+      "id": "westhaven-town-square",
+      "name": "Westhaven Town Square",
+      "description": "The heart of Westhaven village, centered around a dry stone well. Weathered buildings cluster around the square, their windows shuttered against the evening chill.",
+      "exits": [
+        { "direction": "north", "targetRoomId": "westhaven-inn", "description": "The Rusty Tankard Inn, warm light spilling from its windows" },
+        { "direction": "east", "targetRoomId": "westhaven-smithy", "description": "The ringing of a hammer from Thorin's smithy" },
+        { "direction": "south", "targetRoomId": "westhaven-shops", "description": "A row of small shops, including Mira's herbalist store" },
+        { "direction": "west", "targetRoomId": "westhaven-homes", "description": "Residential paths leading to village homes" }
+      ],
+      "items": [],
+      "npcs": ["elder-thorne"],
+      "dark": false,
+      "indoors": false
+    },
+    "westhaven-inn": {
+      "id": "westhaven-inn",
+      "name": "The Rusty Tankard Inn",
+      "description": "A warm common room filled with the scent of roasting meat and spilled ale. A few villagers huddle at tables, speaking in hushed tones about the disappearances.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "westhaven-town-square", "description": "Back to the town square" },
+        { "direction": "up", "targetRoomId": "westhaven-inn-rooms", "description": "Stairs leading to guest rooms" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": false,
+      "indoors": true
+    },
+    "mill-entrance": {
+      "id": "mill-entrance",
+      "name": "Old Mill Entrance",
+      "description": "The abandoned mill looms before you, its waterwheel frozen in rust. The door hangs slightly open, and an unnatural chill seeps from within.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "westhaven-surroundings", "description": "Path back toward Westhaven" },
+        { "direction": "north", "targetRoomId": "mill-interior", "description": "Into the mill's dark interior" },
+        { "direction": "down", "targetRoomId": "mill-basement", "description": "A trapdoor leading to the basement", "locked": true, "keyId": "mill-cellar-key" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": false
+    },
+    "mill-interior": {
+      "id": "mill-interior",
+      "name": "Mill Interior",
+      "description": "Dusty machinery fills this space, long silent. Strange symbols are scratched into the floorboards, and in the corner, claw marks score the wood.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "mill-entrance", "description": "Back to the entrance" },
+        { "direction": "down", "targetRoomId": "mill-basement", "description": "The trapdoor to the basement", "locked": true }
+      ],
+      "items": ["mill-cellar-key"],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "mill-basement": {
+      "id": "mill-basement",
+      "name": "Mill Basement",
+      "description": "A cramped cellar smelling of mildew and something darker. Chains hang from the walls, and a narrow tunnel leads east into darkness.",
+      "exits": [
+        { "direction": "up", "targetRoomId": "mill-interior", "description": "Back up to the mill" },
+        { "direction": "east", "targetRoomId": "forest-edge", "description": "A tunnel leading toward the forest" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "forest-edge": {
+      "id": "forest-edge",
+      "name": "Shadow Forest Edge",
+      "description": "The trees here grow twisted and dark, their branches reaching like grasping hands. The temperature drops noticeably as you enter the forest's shadow.",
+      "exits": [
+        { "direction": "west", "targetRoomId": "mill-basement", "description": "Back to the mill basement" },
+        { "direction": "north", "targetRoomId": "forest-path", "description": "Deeper into the forest" },
+        { "direction": "east", "targetRoomId": "westhaven-surroundings", "description": "Path back to Westhaven surroundings" }
+      ],
+      "items": [],
+      "npcs": ["shadow-whisper"],
+      "dark": false,
+      "indoors": false
+    },
+    "forest-path": {
+      "id": "forest-path",
+      "name": "Shadow Forest Path",
+      "description": "A narrow trail winds between corrupted trees. Shadows move between the trunks, and strange whispers seem to come from all directions.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "forest-edge", "description": "Back toward the forest edge" },
+        { "direction": "north", "targetRoomId": "forest-deep", "description": "Deeper into the forest" },
+        { "direction": "east", "targetRoomId": "forest-clearing", "description": "A side path leading to a clearing" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": false
+    },
+    "forest-deep": {
+      "id": "forest-deep",
+      "name": "Deep Shadow Forest",
+      "description": "The forest here is nearly pitch black despite the time of day. The trees have transformed into something wrong, their bark pulsing with veins of shadow.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "forest-path", "description": "Back toward the path" },
+        { "direction": "north", "targetRoomId": "forest-shrine", "description": "The ancient shrine" },
+        { "direction": "west", "targetRoomId": "shadow-marsh-edge", "description": "The way to the marsh" }
+      ],
+      "items": [],
+      "npcs": ["thalia-druid", "elena-miller"],
+      "dark": true,
+      "indoors": false
+    },
+    "forest-clearing": {
+      "id": "forest-clearing",
+      "name": "Forest Clearing",
+      "description": "A rare patch of light in the dark forest. Wildflowers grow here, though they seem muted. The clearing feels watched.",
+      "exits": [
+        { "direction": "west", "targetRoomId": "forest-path", "description": "Back to the forest path" }
+      ],
+      "items": ["moonpetal-flower", "shadowmoss"],
+      "npcs": [],
+      "dark": false,
+      "indoors": false
+    },
+    "forest-shrine": {
+      "id": "forest-shrine",
+      "name": "Ancient Druid Shrine",
+      "description": "A circle of ancient standing stones, their surfaces covered in worn carvings. Faint light emanates from symbols on the central altar - the last of the protective wards.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "forest-deep", "description": "Back into the dark forest" }
+      ],
+      "items": ["shrine-inscriptions"],
+      "npcs": [],
+      "dark": false,
+      "indoors": false
+    },
+    "cave-entrance": {
+      "id": "cave-entrance",
+      "name": "Crystal Cave Entrance",
+      "description": "A gaping opening in the mountainside, veined with crystalline formations that catch and refract what little light reaches this high altitude.",
+      "exits": [
+        { "direction": "out", "targetRoomId": "crystal-mountains", "description": "Exit to the mountain surface" },
+        { "direction": "north", "targetRoomId": "crystal-chamber", "description": "Deeper into the caves" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "crystal-chamber": {
+      "id": "crystal-chamber",
+      "name": "Crystal Chamber",
+      "description": "A vast cavern filled with towering crystal formations. The walls pulse with inner light, and your reflection multiplies a hundred times across the surfaces.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "cave-entrance", "description": "Back to the entrance" },
+        { "direction": "east", "targetRoomId": "reflecting-pool", "description": "A path toward water sounds" },
+        { "direction": "north", "targetRoomId": "prison-antechamber", "description": "Ancient worked stone ahead" }
+      ],
+      "items": ["crystal-fragment"],
+      "npcs": [],
+      "dark": false,
+      "indoors": true
+    },
+    "reflecting-pool": {
+      "id": "reflecting-pool",
+      "name": "Reflecting Pool",
+      "description": "A perfectly still pool of water, its surface like a mirror. The crystals above reflect into it, creating an infinite depth of light and shadow.",
+      "exits": [
+        { "direction": "west", "targetRoomId": "crystal-chamber", "description": "Back to the crystal chamber" }
+      ],
+      "items": ["pool-artifact"],
+      "npcs": ["mysterious-collector"],
+      "dark": false,
+      "indoors": true
+    },
+    "prison-antechamber": {
+      "id": "prison-antechamber",
+      "name": "Prison Antechamber",
+      "description": "Ancient worked stone marks the transition from natural cave to something built. Runes cover the walls, their light dim and flickering. This was once a place of power.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "crystal-chamber", "description": "Back to the crystal chamber" },
+        { "direction": "north", "targetRoomId": "seal-chamber", "description": "The prison itself" }
+      ],
+      "items": ["ancient-text"],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "seal-chamber": {
+      "id": "seal-chamber",
+      "name": "Seal Chamber",
+      "description": "A circular chamber with a massive crystalline seal embedded in the floor. Cracks spread across its surface, and shadow seems to leak from between them. The seal is failing.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "prison-antechamber", "description": "Back to the antechamber" }
+      ],
+      "items": ["seal-fragment"],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "temple-entrance": {
+      "id": "temple-entrance",
+      "name": "Shadow Temple Entrance",
+      "description": "A massive stone doorway carved with warnings in an ancient language. The temple beyond is dark, but shadows move within of their own accord.",
+      "exits": [
+        { "direction": "out", "targetRoomId": "shadow-marsh", "description": "Exit to the marsh" },
+        { "direction": "north", "targetRoomId": "temple-hall", "description": "Into the temple" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "temple-hall": {
+      "id": "temple-hall",
+      "name": "Temple Hall",
+      "description": "A long hallway lined with corrupted statues. What were once guardian figures now twist with shadow, their eyes following your movement.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "temple-entrance", "description": "Back to the entrance" },
+        { "direction": "east", "targetRoomId": "shadow-corridor", "description": "A side corridor" },
+        { "direction": "north", "targetRoomId": "sanctum-entrance", "description": "The inner temple" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "shadow-corridor": {
+      "id": "shadow-corridor",
+      "name": "Shadow Corridor",
+      "description": "A branching passage where shadows pool on the floor like water. Whispers echo from the walls, speaking of forgotten things.",
+      "exits": [
+        { "direction": "west", "targetRoomId": "temple-hall", "description": "Back to the hall" },
+        { "direction": "north", "targetRoomId": "prison-cells", "description": "Old prison cells" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "sanctum-entrance": {
+      "id": "sanctum-entrance",
+      "name": "Sanctum Entrance",
+      "description": "A heavy door blocks the way forward, covered in binding runes. The air here feels thick, heavy with malevolence.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "temple-hall", "description": "Back to the temple hall" },
+        { "direction": "north", "targetRoomId": "inner-sanctum", "description": "The inner sanctum", "locked": true, "keyId": "sanctum-key" }
+      ],
+      "items": ["sanctum-key"],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "inner-sanctum": {
+      "id": "inner-sanctum",
+      "name": "Inner Sanctum",
+      "description": "The heart of the temple pulses with darkness. At its center, a vast rift leads nowhere and everywhere - the breach where Malachar's influence seeps through. This is where it must end.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "sanctum-entrance", "description": "Back to the sanctum entrance" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": true,
+      "boss": "malachar-aspect"
+    },
+    "peak-entrance": {
+      "id": "peak-entrance",
+      "name": "Dragon's Peak Entrance",
+      "description": "The path up Dragon's Peak begins here, carved into the mountainside by ancient hands. The air is thin and cold, and the peak towers above, shrouded in clouds.",
+      "exits": [
+        { "direction": "out", "targetRoomId": "crystal-mountains", "description": "Descend to the mountain path" },
+        { "direction": "up", "targetRoomId": "ancient-hall", "description": "Climb to the ancient hall" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": false,
+      "indoors": false
+    },
+    "ancient-hall": {
+      "id": "ancient-hall",
+      "name": "Ancient Hall",
+      "description": "A vast hall carved into the mountain itself, its walls lined with statues of long-forgotten heroes. The ceiling is lost in shadow above.",
+      "exits": [
+        { "direction": "down", "targetRoomId": "peak-entrance", "description": "Back down the mountain" },
+        { "direction": "north", "targetRoomId": "treasure-antechamber", "description": "Deeper into the lair" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": true,
+      "indoors": true
+    },
+    "treasure-antechamber": {
+      "id": "treasure-antechamber",
+      "name": "Treasure Antechamber",
+      "description": "A room filled with ancient treasures - gold, gems, artifacts of power. But these are not why you've come, and the dragon knows it.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "ancient-hall", "description": "Back to the hall" },
+        { "direction": "north", "targetRoomId": "dragons-chamber", "description": "The dragon's chamber" }
+      ],
+      "items": ["ancient-gold", "gem-collection"],
+      "npcs": [],
+      "dark": false,
+      "indoors": true
+    },
+    "dragons-chamber": {
+      "id": "dragons-chamber",
+      "name": "Dragon's Chamber",
+      "description": "A massive cavern where Valdrelth rests, scales gleaming like burnished copper in the dim light. The ancient dragon's eyes open as you enter, burning with patient wisdom.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "treasure-antechamber", "description": "Back to the antechamber" }
+      ],
+      "items": [],
+      "npcs": ["valdrelth-dragon"],
+      "dark": false,
+      "indoors": true
+    }
+  },
+  "creatures": {
+    "shadow-rat": {
+      "id": "shadow-rat",
+      "name": "Shadow Rat",
+      "type": "beast",
+      "challenge": "1/8",
+      "description": "A rat corrupted by shadow, its eyes gleaming with unnatural hunger",
+      "stats": {
+        "hp": 3,
+        "ac": 12,
+        "speed": "20 ft",
+        "damage": "1d4 piercing"
+      },
+      "abilities": ["shadow-step", "pack-tactics"]
+    },
+    "shadow-scout": {
+      "id": "shadow-scout",
+      "name": "Shadow Scout",
+      "type": "fiend",
+      "challenge": "1",
+      "description": "A scout of Malachar's forces, sent to observe and weaken the living",
+      "stats": {
+        "hp": 22,
+        "ac": 14,
+        "speed": "30 ft",
+        "damage": "1d6+2 necrotic"
+      },
+      "abilities": ["shadow-step", "multiattack", "darkness-whispers"]
+    },
+    "crystal-golem": {
+      "id": "crystal-golem",
+      "name": "Crystal Golem",
+      "type": "construct",
+      "challenge": "5",
+      "description": "An animated crystal formation, guardian of the ancient caves",
+      "stats": {
+        "hp": 78,
+        "ac": 17,
+        "speed": "25 ft",
+        "damage": "2d8+4 bludgeoning"
+      },
+      "abilities": ["false-appearance", "reflection-beam", "crystal-shards"]
+    },
+    "shadow-lurker": {
+      "id": "shadow-lurker",
+      "name": "Shadow Lurker",
+      "type": "fiend",
+      "challenge": "3",
+      "description": "An ambush predator that strikes from darkness",
+      "stats": {
+        "hp": 45,
+        "ac": 15,
+        "speed": "30 ft",
+        "damage": "2d6+3 necrotic"
+      },
+      "abilities": ["shadow-step", "surprise-attack", "light-sensitivity"]
+    },
+    "bound-soul": {
+      "id": "bound-soul",
+      "name": "Bound Soul",
+      "type": "undead",
+      "challenge": "2",
+      "description": "A tormented spirit bound to the temple against its will",
+      "stats": {
+        "hp": 30,
+        "ac": 12,
+        "speed": "0 ft, fly 40 ft",
+        "damage": "3d6 necrotic"
+      },
+      "abilities": ["incorporeal", "possession-attempt", "wail"]
+    },
+    "shadow-priest": {
+      "id": "shadow-priest",
+      "name": "Shadow Priest",
+      "type": "humanoid",
+      "challenge": "4",
+      "description": "A corrupted priest who serves Malachar",
+      "stats": {
+        "hp": 55,
+        "ac": 15,
+        "speed": "30 ft",
+        "damage": "1d8+3 necrotic"
+      },
+      "abilities": ["spellcasting", "shadow-blessing", "turn-resistance"]
+    },
+    "stone-guardian": {
+      "id": "stone-guardian",
+      "name": "Stone Guardian",
+      "type": "construct",
+      "challenge": "4",
+      "description": "An ancient stone construct that guards Valdrelth's domain",
+      "stats": {
+        "hp": 60,
+        "ac": 16,
+        "speed": "25 ft",
+        "damage": "2d10+4 bludgeoning"
+      },
+      "abilities": ["false-appearance", "multiattack", "slow"]
+    },
+    "air-elemental": {
+      "id": "air-elemental",
+      "name": "Peak Elemental",
+      "type": "elemental",
+      "challenge": "5",
+      "description": "A creature of living air, native to the mountain heights",
+      "stats": {
+        "hp": 90,
+        "ac": 15,
+        "speed": "0 ft, fly 90 ft",
+        "damage": "2d8+4 bludgeoning"
+      },
+      "abilities": ["air-form", "whirlwind", "flyby"]
+    },
+    "malachar-aspect": {
+      "id": "malachar-aspect",
+      "name": "Aspect of Malachar",
+      "type": "fiend",
+      "challenge": "8",
+      "description": "A fragment of Malachar's power, even this portion is deadly",
+      "stats": {
+        "hp": 120,
+        "ac": 17,
+        "speed": "30 ft, fly 40 ft",
+        "damage": "4d6 necrotic"
+      },
+      "abilities": ["shadow-form", "life-drain", "darkness-domain", "summon-shadows"]
+    }
+  },
+  "startLocation": "westhaven-town-square",
+  "levelRange": {
+    "min": 1,
+    "max": 10
+  }
+}
