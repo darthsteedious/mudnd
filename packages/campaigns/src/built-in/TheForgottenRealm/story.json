@@ -64,7 +64,7 @@
             "id": "beat-1-3",
             "trigger": "discover:old-mill-clue",
             "narration": "In the abandoned mill, you find strange symbols scratched into the floorboards - symbols that seem to absorb the light around them. A faint trail leads toward the Shadow Forest.",
-            " "stateChanges": []
+            "stateChanges": []
           },
           {
             "id": "beat-1-4",

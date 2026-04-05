@@ -316,6 +316,70 @@
       "dark": false,
       "indoors": true
     },
+    "westhaven-smithy": {
+      "id": "westhaven-smithy",
+      "name": "Thorin's Smithy",
+      "description": "Sparks fly from the anvil as a burly dwarf hammers a glowing blade. Weapons and armor line the walls, from simple farming tools to fine steel swords.",
+      "exits": [
+        { "direction": "west", "targetRoomId": "westhaven-town-square", "description": "Back to the town square" }
+      ],
+      "items": ["iron-sword", "steel-shield"],
+      "npcs": ["thorin"],
+      "dark": false,
+      "indoors": true
+    },
+    "westhaven-shops": {
+      "id": "westhaven-shops",
+      "name": "Village Shops",
+      "description": "A row of modest storefronts lines the narrow street. Mira's Herbalist shop stands at the corner, its windows filled with dried herbs and strange potions.",
+      "exits": [
+        { "direction": "north", "targetRoomId": "westhaven-town-square", "description": "Back to the town square" },
+        { "direction": "east", "targetRoomId": "mira-shop", "description": "Enter Mira's Herbalist shop" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": false,
+      "indoors": false
+    },
+    "mira-shop": {
+      "id": "mira-shop",
+      "name": "Mira's Herbalist Shop",
+      "description": "The air is thick with the scent of dried herbs. Bundles of plants hang from the ceiling, and jars of colorful potions line wooden shelves.",
+      "exits": [
+        { "direction": "west", "targetRoomId": "westhaven-shops", "description": "Exit the shop" }
+      ],
+      "items": ["healing-potion", "antidote"],
+      "npcs": ["mira"],
+      "dark": false,
+      "indoors": true
+    },
+    "westhaven-homes": {
+      "id": "westhaven-homes",
+      "name": "Village Homes",
+      "description": "Winding paths lead between modest cottages. Smoke rises from chimneys, and the sound of quiet conversation drifts from behind closed doors.",
+      "exits": [
+        { "direction": "east", "targetRoomId": "westhaven-town-square", "description": "Back to the town square" },
+        { "direction": "north", "targetRoomId": "westhaven-surroundings", "description": "Path toward the old mill" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": false,
+      "indoors": false
+    },
+    "westhaven-surroundings": {
+      "id": "westhaven-surroundings",
+      "name": "Westhaven Surroundings",
+      "description": "Open farmland stretches around the village. To the north, an old mill stands silent. A dark forest looms to the east.",
+      "exits": [
+        { "direction": "south", "targetRoomId": "westhaven-homes", "description": "Back to the village" },
+        { "direction": "north", "targetRoomId": "mill-entrance", "description": "The old mill" },
+        { "direction": "east", "targetRoomId": "forest-edge", "description": "Path into Shadow Forest" }
+      ],
+      "items": [],
+      "npcs": [],
+      "dark": false,
+      "indoors": false
+    },
     "mill-entrance": {
       "id": "mill-entrance",
       "name": "Old Mill Entrance",

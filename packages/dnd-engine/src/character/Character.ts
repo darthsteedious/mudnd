@@ -3,7 +3,7 @@ import { Level } from './Level';
 import { CharacterClass } from './Class';
 import { Race } from './Race';
 import { Background } from './Background';
-import { Proficiency, ProficiencyType } from './Proficiency';
+import { Proficiency, ProficiencyType, ProficiencyOptions } from './Proficiency';
 import type { AbilityScoresData } from './AbilityScores';
 
 // Simple registries for built-in classes, races, and backgrounds
@@ -191,7 +191,7 @@ export class Character {
     return 10 + this.getSkillModifier('Perception');
   }
 
-  addProficiency(type: Proficiency.ProficiencyType, name: string, options?: Proficiency.ProficiencyOptions): void {
+  addProficiency(type: ProficiencyType, name: string, options?: ProficiencyOptions): void {
     this.proficiencies.add(type, name, options);
   }
 

@@ -41,16 +41,16 @@ export interface ModelSelectorOptions {
  * Default model mapping based on task requirements
  */
 const DEFAULT_CONFIG: Record<TaskType, ModelConfig> = {
-  'room-description': { preferred: 'qwen3.5:9b' },
-  'npc-dialogue': { preferred: 'qwen3.5:27b' },
+  'room-description': { preferred: 'glm-5:cloud' },
+  'npc-dialogue': { preferred: 'glm-5:cloud' },
   'combat-narration': { preferred: 'glm-5:cloud' },
-  'quest-generation': { preferred: 'qwen3.5:9b' },
-  'item-flavor': { preferred: 'qwen3.5:9b' },
-  validation: { preferred: 'qwen3.5:9b' },
-  'world-building': { preferred: 'qwen3.5:27b' },
+  'quest-generation': { preferred: 'glm-5:cloud' },
+  'item-flavor': { preferred: 'glm-5:cloud' },
+  validation: { preferred: 'glm-5:cloud' },
+  'world-building': { preferred: 'glm-5:cloud' },
 };
 
-const DEFAULT_MODEL = 'qwen3.5:9b';
+const DEFAULT_MODEL = 'glm-5:cloud';
 
 /**
  * Manages model selection for different task types

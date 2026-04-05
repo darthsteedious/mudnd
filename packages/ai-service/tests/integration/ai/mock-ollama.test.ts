@@ -20,7 +20,7 @@ export class MockOllamaClient {
   private mockGenerateResponse: GenerateResponse | null = null;
   private mockChatResponse: ChatResponse | null = null;
   private mockIsAvailable: boolean = true;
-  private mockModels: string[] = ['qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
+  private mockModels: string[] = ['glm-5:cloud', 'qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
   private generateCallCount = 0;
   private chatCallCount = 0;
   private lastGenerateRequest: unknown = null;
@@ -111,7 +111,7 @@ export class MockOllamaClient {
     this.mockGenerateResponse = null;
     this.mockChatResponse = null;
     this.mockIsAvailable = true;
-    this.mockModels = ['qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
+    this.mockModels = ['glm-5:cloud', 'qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
     this.generateCallCount = 0;
     this.chatCallCount = 0;
     this.lastGenerateRequest = null;

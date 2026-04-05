@@ -5,6 +5,8 @@
   "description": "AI-powered D&D MUD",
   "scripts": {
     "build": "pnpm -r build",
+    "start": "pnpm --filter @mudnd/game start",
+    "dev": "pnpm --filter @mudnd/game dev",
     "test": "pnpm -r test",
     "test:e2e": "vitest run tests/e2e",
     "cli": "pnpm --filter cli-client start",

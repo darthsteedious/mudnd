@@ -7,6 +7,13 @@ import { MoveHandler } from '../commands/handlers/Move';
 import { InventoryHandler } from '../commands/handlers/Inventory';
 import { SayHandler } from '../commands/handlers/Say';
 import { HelpHandler } from '../commands/handlers/Help';
+import { TakeHandler } from '../commands/handlers/Take';
+import { DropHandler } from '../commands/handlers/Drop';
+import { ExamineHandler } from '../commands/handlers/Examine';
+import { WaitHandler } from '../commands/handlers/Wait';
+import { TalkHandler } from '../commands/handlers/Talk';
+import { AttackHandler } from '../commands/handlers/Attack';
+import { UseHandler } from '../commands/handlers/Use';
 
 export class Game {
   readonly world: World;
@@ -47,6 +54,41 @@ export class Game {
 
       case 'help':
         return new HelpHandler().execute();
+
+      case 'take': {
+        const itemName = command.args.join(' ');
+        return new TakeHandler(this.world, this.player).execute(itemName);
+      }
+
+      case 'drop': {
+        const itemName = command.args.join(' ');
+        return new DropHandler(this.world, this.player).execute(itemName);
+      }
+
+      case 'examine': {
+        const targetName = command.args.join(' ');
+        return new ExamineHandler(this.world, this.player).execute(targetName);
+      }
+
+      case 'wait':
+        return new WaitHandler().execute();
+
+      case 'talk': {
+        const npcName = command.args[0] ?? '';
+        const topic = command.args.slice(1).join(' ') || undefined;
+        return new TalkHandler(this.world, this.player).execute(npcName, topic);
+      }
+
+      case 'attack': {
+        const targetName = command.args.join(' ');
+        return new AttackHandler(this.world, this.player).execute(targetName);
+      }
+
+      case 'use': {
+        const itemName = command.args[0] ?? '';
+        const targetName = command.args.slice(1).join(' ') || undefined;
+        return new UseHandler(this.world, this.player).execute(itemName, targetName);
+      }
 
       case 'quit':
         this.state = 'menu';

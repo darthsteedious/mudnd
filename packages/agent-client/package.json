@@ -1,0 +1,24 @@
+{
+  "name": "@mudnd/agent-client",
+  "version": "0.1.0",
+  "description": "AI player agent for automated playtesting and game interaction",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mudnd/shared": "workspace:*",
+    "@mudnd/core-engine": "workspace:*",
+    "@mudnd/dnd-engine": "workspace:*",
+    "@mudnd/ai-service": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  }
+}

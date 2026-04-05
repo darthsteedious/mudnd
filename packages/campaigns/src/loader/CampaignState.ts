@@ -5,7 +5,7 @@
  * inventory state, game time, and player choices.
  */
 
-import { QuestLine } from '../built-in/Campaign';
+import { QuestLine, QuestChapter } from '../built-in/Campaign';
 
 /**
  * State of an NPC relationship
@@ -819,8 +819,21 @@ export class CampaignStateManager {
       return 0;
     }
 
+    // Count total objectives across all chapters
     const totalObjectives = questLines.reduce(
-      (sum, quest) => sum + quest.objectives.length,
+      (sum, quest) => {
+        // Handle both formats: chapters with objectives, or objectives directly
+        const chapters = quest.chapters as QuestChapter[] | undefined;
+        if (chapters && Array.isArray(chapters)) {
+          return sum + chapters.reduce(
+            (chapterSum, chapter) => chapterSum + (chapter.objectives?.length || 0),
+            0
+          );
+        }
+        // Legacy format: objectives directly on quest
+        const objectives = (quest as unknown as { objectives?: unknown[] }).objectives;
+        return sum + (objectives?.length || 0);
+      },
       0
     );
 

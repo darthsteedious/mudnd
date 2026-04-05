@@ -9,7 +9,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@mudnd/shared": "workspace:*"
+    "@mudnd/shared": "workspace:*",
+    "@mudnd/dnd-engine": "workspace:*"
   },
   "devDependencies": {
     "tsup": "^8.0.0",

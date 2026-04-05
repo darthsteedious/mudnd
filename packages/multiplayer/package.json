@@ -1,0 +1,27 @@
+{
+  "name": "@mudnd/multiplayer",
+  "version": "0.1.0",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "uuid": "^9.0.0",
+    "ws": "^8.16.0"
+  },
+  "peerDependencies": {
+    "@mudnd/core-engine": "workspace:*",
+    "@mudnd/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@mudnd/core-engine": "workspace:*",
+    "@mudnd/shared": "workspace:*",
+    "@types/uuid": "^9.0.0",
+    "@types/ws": "^8.5.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  }
+}

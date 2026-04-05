@@ -17,6 +17,11 @@ export type CampaignTheme =
   | 'political'
   | 'exploration';
 
+// Quest Types
+export type QuestType = 'main' | 'side' | 'optional';
+export type QuestDifficulty = 'easy' | 'medium' | 'hard' | 'deadly';
+export type QuestStatus = 'available' | 'in-progress' | 'completed' | 'failed';
+
 // Main Campaign Interface
 export interface Campaign {
   id: string;
@@ -84,15 +89,22 @@ export interface QuestLine {
   chapters: QuestChapter[];
   rewards: QuestRewards;
   prerequisites?: string[];
+  // Extended properties for generated quests
+  status?: 'available' | 'in-progress' | 'completed' | 'failed';
+  difficulty?: 'easy' | 'medium' | 'hard' | 'deadly';
+  requiredLevel?: number;
+  location?: string;
+  questGiver?: string;
+  estimatedTime?: number;
 }
 
 export interface QuestChapter {
   id: string;
   name: string;
   objectives: QuestObjective[];
-  npcs: string[];
-  locations: string[];
-  storyBeats: StoryBeat[];
+  npcs?: string[];
+  locations?: string[];
+  storyBeats?: StoryBeat[];
 }
 
 export interface QuestObjective {
@@ -102,6 +114,7 @@ export interface QuestObjective {
   target: string;
   quantity: number;
   optional: boolean;
+  completed?: boolean;
 }
 
 export interface StoryBeat {

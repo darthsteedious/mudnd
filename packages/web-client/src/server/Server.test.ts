@@ -25,7 +25,7 @@ describe('Server', () => {
     expect(data.status).toBe('ok');
   });
 
-  it('should use default port 3000 when not specified', () => {
+  it('should use default port 6104 when not specified', () => {
     const defaultServer = new Server({ port: 9999 }); // Use non-default port to avoid conflicts
     expect(defaultServer).toBeDefined();
     // Server is never started, no cleanup needed

@@ -1,3 +1,5 @@
+import type { DamageType } from '../combat/Damage';
+
 /**
  * Weapon category types in D&D 5e
  */
@@ -7,11 +9,6 @@ export type WeaponCategory = 'simple' | 'martial';
  * Weapon type (melee or ranged)
  */
 export type WeaponType = 'melee' | 'ranged';
-
-/**
- * Damage types for weapons
- */
-export type DamageType = 'bludgeoning' | 'piercing' | 'slashing';
 
 /**
  * Weapon properties in D&D 5e

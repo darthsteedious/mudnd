@@ -3,7 +3,6 @@ export {
   Weapon,
   type WeaponCategory,
   type WeaponType,
-  type DamageType,
   type WeaponProperty,
   type WeaponRange,
   type WeaponDamage,

@@ -482,6 +482,40 @@ export class AIService {
   }
 
   // ============================================
+  // Generic Generation
+  // ============================================
+
+  /**
+   * Generate text from a raw prompt
+   *
+   * This is a low-level method for custom prompt generation.
+   * For structured content, prefer the specialized methods.
+   *
+   * @param prompt - The prompt to send to the model
+   * @param options - Generation options including model selection
+   * @returns Promise resolving to generated text
+   */
+  async generateText(
+    prompt: string,
+    options?: GenerationOptions & { temperature?: number }
+  ): Promise<string> {
+    const model = options?.model ?? this.modelSelector.selectModel('world-building');
+
+    const response = await this.withRetries(
+      () => this.client.generate({
+        model,
+        prompt,
+        options: {
+          temperature: options?.temperature ?? 0.7,
+        },
+      }),
+      options?.retries
+    );
+
+    return response.response;
+  }
+
+  // ============================================
   // Utility Methods
   // ============================================
 

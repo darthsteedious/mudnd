@@ -520,60 +520,43 @@ export class CampaignLoader {
       errors.push('Campaign must have a valid description');
     }
 
-    // Validate tone
-    const validTones: Campaign['tone'][] = ['heroic', 'dark', 'mysterious', 'whimsical', 'gritty'];
-    if (!validTones.includes(campaign.tone)) {
+    // Validate tone (CampaignTone type)
+    const validTones = ['serious', 'lighthearted', 'dark', 'heroic', 'horror', 'whimsical'] as const;
+    if (campaign.tone && !validTones.includes(campaign.tone as typeof validTones[number])) {
       errors.push(`Invalid tone: ${campaign.tone}`);
     }
 
-    // Validate theme
-    const validThemes: Campaign['theme'][] = ['fantasy', 'horror', 'sci-fi', 'post-apocalyptic', 'steampunk', 'pirate'];
-    if (!validThemes.includes(campaign.theme)) {
+    // Validate theme (CampaignTheme type)
+    const validThemes = ['fantasy', 'horror', 'mystery', 'political', 'exploration'] as const;
+    if (campaign.theme && !validThemes.includes(campaign.theme as typeof validThemes[number])) {
       errors.push(`Invalid theme: ${campaign.theme}`);
     }
 
-    // Validate status
-    const validStatuses: Campaign['status'][] = ['draft', 'active', 'completed', 'archived'];
-    if (!validStatuses.includes(campaign.status)) {
-      errors.push(`Invalid status: ${campaign.status}`);
-    }
-
     // Validate level range
-    if (campaign.minLevel < 1 || campaign.minLevel > 20) {
+    if (campaign.minLevel !== undefined && (campaign.minLevel < 1 || campaign.minLevel > 20)) {
       errors.push('minLevel must be between 1 and 20');
     }
 
-    if (campaign.maxLevel < 1 || campaign.maxLevel > 20) {
+    if (campaign.maxLevel !== undefined && (campaign.maxLevel < 1 || campaign.maxLevel > 20)) {
       errors.push('maxLevel must be between 1 and 20');
     }
 
-    if (campaign.minLevel > campaign.maxLevel) {
+    if (campaign.minLevel !== undefined && campaign.maxLevel !== undefined && campaign.minLevel > campaign.maxLevel) {
       errors.push('minLevel cannot be greater than maxLevel');
     }
 
-    // Validate world
-    if (!campaign.world || !campaign.world.id) {
-      errors.push('Campaign must have a valid world');
+    // Validate world template
+    if (!campaign.worldTemplate || !campaign.worldTemplate.regions) {
+      errors.push('Campaign must have a valid worldTemplate');
     }
 
-    // Validate metadata
-    if (!campaign.metadata) {
-      errors.push('Campaign must have metadata');
-    } else {
-      if (!campaign.metadata.createdAt) {
-        errors.push('Campaign metadata must have createdAt');
-      }
-      if (!campaign.metadata.updatedAt) {
-        errors.push('Campaign metadata must have updatedAt');
-      }
-    }
-
-    // Validate quests
+    // Validate main quest
     if (campaign.mainQuest) {
       const mainQuestErrors = this.validateQuest(campaign.mainQuest, 'mainQuest');
       errors.push(...mainQuestErrors);
     }
 
+    // Validate side quests
     for (const sideQuest of campaign.sideQuests || []) {
       const sideQuestErrors = this.validateQuest(sideQuest, `sideQuests.${sideQuest.id}`);
       errors.push(...sideQuestErrors);
@@ -588,7 +571,7 @@ export class CampaignLoader {
   /**
    * Validate a quest
    */
-  private validateQuest(quest: { id: string; name: string; objectives: { id: string; description: string }[] }, prefix: string): string[] {
+  private validateQuest(quest: QuestLine, prefix: string): string[] {
     const errors: string[] = [];
 
     if (!quest.id) {
@@ -599,15 +582,16 @@ export class CampaignLoader {
       errors.push(`${prefix} must have a name`);
     }
 
-    if (!quest.objectives || quest.objectives.length === 0) {
-      errors.push(`${prefix} must have at least one objective`);
+    // QuestLine has chapters, each with objectives
+    if (!quest.chapters || quest.chapters.length === 0) {
+      errors.push(`${prefix} must have at least one chapter`);
     } else {
-      for (const objective of quest.objectives) {
-        if (!objective.id) {
-          errors.push(`${prefix} objective must have an id`);
+      for (const chapter of quest.chapters) {
+        if (!chapter.id) {
+          errors.push(`${prefix} chapter must have an id`);
         }
-        if (!objective.description) {
-          errors.push(`${prefix} objective must have a description`);
+        if (!chapter.objectives || chapter.objectives.length === 0) {
+          errors.push(`${prefix} chapter ${chapter.id} must have at least one objective`);
         }
       }
     }
@@ -631,22 +615,22 @@ export class CampaignLoader {
     // Calculate completion percentage using state manager
     let completionPercentage = 0;
     if (state) {
-      const allQuests: { id: string; objectives: { id: string; description: string }[] }[] = [];
+      const allQuests: QuestLine[] = [];
       if (campaign.mainQuest) {
         allQuests.push(campaign.mainQuest);
       }
       if (campaign.sideQuests) {
         allQuests.push(...campaign.sideQuests);
       }
-      completionPercentage = stateManager.getCompletionPercentage(state, allQuests as QuestLine[]);
+      completionPercentage = stateManager.getCompletionPercentage(state, allQuests);
     }
 
     return {
       id: campaign.id,
       name: campaign.name,
-      author: campaign.metadata.author ?? 'Unknown',
-      version: campaign.metadata.version ?? '1.0.0',
-      lastModified: campaign.metadata.updatedAt,
+      author: campaign.author ?? 'Unknown',
+      version: campaign.version ?? '1.0.0',
+      lastModified: new Date(),
       playTime: state?.stats.playTime ?? 0,
       completionPercentage,
     };

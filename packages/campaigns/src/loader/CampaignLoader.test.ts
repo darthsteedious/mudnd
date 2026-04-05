@@ -78,15 +78,15 @@ describe('CampaignLoader', () => {
 
   describe('loadCampaign', () => {
     it('should load a built-in campaign', async () => {
-      const campaign = await loader.loadCampaign('the_forgotten_realm');
+      const campaign = await loader.loadCampaign('the-forgotten-realm');
       expect(campaign).toBeDefined();
-      expect(campaign.id).toBe('the_forgotten_realm');
+      expect(campaign.id).toBe('the-forgotten-realm');
       expect(campaign.name).toBe('The Forgotten Realm');
     });
 
     it('should return same campaign if already loaded', async () => {
-      const campaign1 = await loader.loadCampaign('the_forgotten_realm');
-      const campaign2 = await loader.loadCampaign('the_forgotten_realm');
+      const campaign1 = await loader.loadCampaign('the-forgotten-realm');
+      const campaign2 = await loader.loadCampaign('the-forgotten-realm');
       expect(campaign1).toBe(campaign2);
     });
 
@@ -125,7 +125,7 @@ describe('CampaignLoader', () => {
       const json = JSON.stringify(TheForgottenRealm);
       const campaign = await loader.loadFromJson(json);
       expect(campaign).toBeDefined();
-      expect(campaign.id).toBe('the_forgotten_realm');
+      expect(campaign.id).toBe('the-forgotten-realm');
     });
 
     it('should convert date strings to Date objects', async () => {
@@ -158,15 +158,15 @@ describe('CampaignLoader', () => {
   describe('listBuiltInCampaigns', () => {
     it('should return list of built-in campaigns', () => {
       const campaigns = loader.listBuiltInCampaigns();
-      expect(campaigns).toContain('the_forgotten_realm');
+      expect(campaigns).toContain('the-forgotten-realm');
     });
   });
 
   describe('getBuiltInCampaign', () => {
     it('should return built-in campaign by ID', () => {
-      const campaign = loader.getBuiltInCampaign('the_forgotten_realm');
+      const campaign = loader.getBuiltInCampaign('the-forgotten-realm');
       expect(campaign).toBeDefined();
-      expect(campaign?.id).toBe('the_forgotten_realm');
+      expect(campaign?.id).toBe('the-forgotten-realm');
     });
 
     it('should return undefined for non-existent campaign', () => {
@@ -224,7 +224,7 @@ describe('CampaignLoader', () => {
     });
 
     it('should throw error when deleting built-in campaign', async () => {
-      await expect(loader.deleteCustomCampaign('the_forgotten_realm')).rejects.toThrow('Cannot delete built-in campaign');
+      await expect(loader.deleteCustomCampaign('the-forgotten-realm')).rejects.toThrow('Cannot delete built-in campaign');
     });
 
     it('should handle non-existent campaign gracefully', async () => {
@@ -238,7 +238,7 @@ describe('CampaignLoader', () => {
   describe('switchCampaign', () => {
     it('should switch between campaigns', async () => {
       // First, load a campaign
-      await loader.loadCampaign('the_forgotten_realm');
+      await loader.loadCampaign('the-forgotten-realm');
 
       // Create a mock for switching
       const mockCampaign = {
@@ -249,11 +249,11 @@ describe('CampaignLoader', () => {
       vi.mocked(fs.existsSync).mockReturnValue(false);
 
       // Set up the loader to have both campaigns
-      const state1 = stateManager.createInitialState('the_forgotten_realm');
+      const state1 = stateManager.createInitialState('the-forgotten-realm');
       const state2 = stateManager.createInitialState('test_switch_campaign');
 
       // Use reflection to set internal state for testing
-      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the_forgotten_realm', {
+      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the-forgotten-realm', {
         campaign: TheForgottenRealm,
         state: state1,
         loadedAt: new Date(),
@@ -270,7 +270,7 @@ describe('CampaignLoader', () => {
       vi.mocked(fs.existsSync).mockReturnValue(false);
       vi.mocked(fs.promises.writeFile).mockResolvedValue(undefined);
 
-      const result = await loader.switchCampaign('the_forgotten_realm', 'test_switch_campaign');
+      const result = await loader.switchCampaign('the-forgotten-realm', 'test_switch_campaign');
 
       expect(result.from).toBeDefined();
       expect(result.to).toBeDefined();
@@ -398,35 +398,35 @@ describe('CampaignLoader', () => {
       expect(result.errors.some(e => e.includes('minLevel cannot be greater'))).toBe(true);
     });
 
-    it('should validate quest objectives', () => {
+    it('should validate quest chapters', () => {
       const invalidCampaign = {
         ...TheForgottenRealm,
         mainQuest: {
           ...TheForgottenRealm.mainQuest,
-          objectives: [], // Empty objectives
+          chapters: [], // Empty chapters
         },
       };
 
       const result = loader.validateCampaign(invalidCampaign);
       expect(result.valid).toBe(false);
-      expect(result.errors.some(e => e.includes('at least one objective'))).toBe(true);
+      expect(result.errors.some(e => e.includes('at least one chapter'))).toBe(true);
     });
   });
 
   describe('getCampaignMetadata', () => {
     it('should return metadata for built-in campaign', () => {
       // Load the campaign first
-      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the_forgotten_realm', {
+      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the-forgotten-realm', {
         campaign: TheForgottenRealm,
-        state: stateManager.createInitialState('the_forgotten_realm'),
+        state: stateManager.createInitialState('the-forgotten-realm'),
         loadedAt: new Date(),
         lastSaved: new Date(),
       });
 
-      const metadata = loader.getCampaignMetadata('the_forgotten_realm');
+      const metadata = loader.getCampaignMetadata('the-forgotten-realm');
 
       expect(metadata).toBeDefined();
-      expect(metadata.id).toBe('the_forgotten_realm');
+      expect(metadata.id).toBe('the-forgotten-realm');
       expect(metadata.name).toBe('The Forgotten Realm');
       expect(metadata.author).toBe('MUDnD Team');
     });
@@ -436,30 +436,30 @@ describe('CampaignLoader', () => {
     });
 
     it('should calculate completion percentage', () => {
-      const state = stateManager.createInitialState('the_forgotten_realm');
+      const state = stateManager.createInitialState('the-forgotten-realm');
 
       // Mark some quests as completed
       state.completedQuests.push('quest_shadowfen_trouble');
 
-      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the_forgotten_realm', {
+      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the-forgotten-realm', {
         campaign: TheForgottenRealm,
         state,
         loadedAt: new Date(),
         lastSaved: new Date(),
       });
 
-      const metadata = loader.getCampaignMetadata('the_forgotten_realm');
+      const metadata = loader.getCampaignMetadata('the-forgotten-realm');
       expect(metadata.completionPercentage).toBeGreaterThanOrEqual(0);
     });
   });
 
   describe('getLoadedCampaign', () => {
     it('should return loaded campaign', async () => {
-      await loader.loadCampaign('the_forgotten_realm');
+      await loader.loadCampaign('the-forgotten-realm');
 
-      const loaded = loader.getLoadedCampaign('the_forgotten_realm');
+      const loaded = loader.getLoadedCampaign('the-forgotten-realm');
       expect(loaded).toBeDefined();
-      expect(loaded?.campaign.id).toBe('the_forgotten_realm');
+      expect(loaded?.campaign.id).toBe('the-forgotten-realm');
     });
 
     it('should return undefined for not loaded campaign', () => {
@@ -472,19 +472,19 @@ describe('CampaignLoader', () => {
     it('should unload campaign', async () => {
       vi.mocked(fs.existsSync).mockReturnValue(false);
 
-      await loader.loadCampaign('the_forgotten_realm');
+      await loader.loadCampaign('the-forgotten-realm');
 
       // Add to loaded campaigns
-      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the_forgotten_realm', {
+      (loader as unknown as { loadedCampaigns: Map<string, LoadedCampaign> }).loadedCampaigns.set('the-forgotten-realm', {
         campaign: TheForgottenRealm,
-        state: stateManager.createInitialState('the_forgotten_realm'),
+        state: stateManager.createInitialState('the-forgotten-realm'),
         loadedAt: new Date(),
         lastSaved: new Date(),
       });
 
-      await loader.unloadCampaign('the_forgotten_realm');
+      await loader.unloadCampaign('the-forgotten-realm');
 
-      const loaded = loader.getLoadedCampaign('the_forgotten_realm');
+      const loaded = loader.getLoadedCampaign('the-forgotten-realm');
       expect(loaded).toBeUndefined();
     });
   });

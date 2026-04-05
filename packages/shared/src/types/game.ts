@@ -67,7 +67,12 @@ export type CommandType =
   | 'inventory'
   | 'take'
   | 'drop'
+  | 'examine'
+  | 'wait'
   | 'say'
+  | 'talk'
+  | 'attack'
+  | 'use'
   | 'help'
   | 'quit'
   | 'unknown';

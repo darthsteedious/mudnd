@@ -364,19 +364,20 @@ export class SpellSlots {
     const effectiveLevel = SlotProgression.getEffectiveCasterLevel(classes);
 
     // For multiclassing, we use the full caster progression table
-    // regardless of which classes are combined
-    const slots = SlotProgression.FULL_CASTER_SLOTS[effectiveLevel] || [];
+    // regardless of which classes are combined, use 'wizard' as the canonical full caster
+    const progression = SlotProgression.getSlotsForLevel('wizard', effectiveLevel);
 
     const spellSlots = Object.create(SpellSlots.prototype);
     spellSlots.className = 'multiclass';
     spellSlots.level = effectiveLevel;
     spellSlots.slots = new Map();
 
-    slots.forEach((count, index) => {
+    for (const [level, count] of Object.entries(progression)) {
+      const slotLevel = parseInt(level, 10);
       if (count > 0) {
-        spellSlots.slots.set(index + 1, { max: count, available: count });
+        spellSlots.slots.set(slotLevel, { max: count, available: count });
       }
-    });
+    }
 
     return spellSlots;
   }

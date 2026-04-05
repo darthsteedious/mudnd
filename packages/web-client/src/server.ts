@@ -1,7 +1,7 @@
 import { Server } from './server/Server';
 
 async function main() {
-  const server = new Server({ port: 3000 });
+  const server = new Server({ port: 6104 });
   await server.start();
 }
 

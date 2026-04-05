@@ -26,7 +26,7 @@ function createMockAIServiceClient() {
   let generateResponse: GenerateResponse | null = null;
   let chatResponse: ChatResponse | null = null;
   let isAvailableResponse = true;
-  let modelsResponse = ['qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
+  let modelsResponse = ['glm-5:cloud', 'qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
   let shouldFail = false;
   let failureError: Error | null = null;
   let callCount = { generate: 0, chat: 0, isAvailable: 0, listModels: 0 };
@@ -57,7 +57,7 @@ function createMockAIServiceClient() {
       generateResponse = null;
       chatResponse = null;
       isAvailableResponse = true;
-      modelsResponse = ['qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
+      modelsResponse = ['glm-5:cloud', 'qwen3.5:9b', 'qwen3.5:27b', 'llama2'];
       shouldFail = false;
       failureError = null;
       callCount = { generate: 0, chat: 0, isAvailable: 0, listModels: 0 };

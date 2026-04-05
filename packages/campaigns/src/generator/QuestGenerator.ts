@@ -8,13 +8,15 @@
 import { AIService } from '@mudnd/ai-service';
 import {
   QuestLine,
+  QuestChapter,
   QuestObjective,
-  QuestReward,
+  QuestRewards,
   QuestDifficulty,
   QuestType,
   QuestStatus,
   CampaignTone,
   CampaignTheme,
+  StoryBeat as CampaignStoryBeat,
 } from '../built-in/Campaign';
 
 /**
@@ -23,9 +25,9 @@ import {
 export type QuestObjectiveType = 'kill' | 'fetch' | 'explore' | 'talk' | 'defend' | 'escort';
 
 /**
- * Quest chapter within a quest line
+ * Quest chapter within a quest line (extended for generation)
  */
-export interface QuestChapter {
+export interface GeneratedQuestChapter {
   /** Unique chapter identifier */
   id: string;
   /** Chapter number in sequence */
@@ -42,6 +44,12 @@ export interface QuestChapter {
   introduction?: string;
   /** Story text for chapter completion */
   conclusion?: string;
+  /** NPCs involved in this chapter */
+  npcs?: string[];
+  /** Locations in this chapter */
+  locations?: string[];
+  /** Story beats for this chapter */
+  storyBeats?: StoryBeat[];
 }
 
 /**
@@ -133,7 +141,7 @@ export interface ObjectiveGenerationOptions {
  */
 export interface StoryBeatGenerationOptions {
   /** Chapter context */
-  chapter: QuestChapter;
+  chapter: GeneratedQuestChapter;
   /** Campaign tone */
   tone: CampaignTone;
   /** Beat types to include */
@@ -182,7 +190,7 @@ export class QuestGenerator {
     const chapterCount = options.chapterCount ?? this.determineChapterCount(options.minLevel, options.maxLevel);
 
     // Generate chapters
-    const chapters: QuestChapter[] = [];
+    const chapters: GeneratedQuestChapter[] = [];
     const allStoryBeats: StoryBeat[] = [];
     const allObjectives: QuestObjective[] = [];
 
@@ -222,15 +230,26 @@ export class QuestGenerator {
       id: questId,
       name: options.questNameHint ?? name,
       type: options.type,
-      status: 'available',
       description: await this.generateQuestDescription(options),
-      objectives: allObjectives,
+      chapters: chapters.map(ch => ({
+        id: ch.id,
+        name: ch.name,
+        objectives: ch.objectives,
+        npcs: ch.npcs,
+        locations: ch.locations,
+        storyBeats: ch.storyBeats?.map(sb => ({
+          id: sb.id,
+          trigger: sb.triggerCondition,
+          narration: sb.description,
+          reveals: sb.effects ?? [],
+          consequences: [],
+        })),
+      })),
       rewards,
-      difficulty,
-      requiredLevel: options.minLevel,
+      prerequisites: [],
       location: options.locations[0],
       questGiver: options.involvedNPCs[0],
-      estimatedTime: chapterCount * 2, // ~2 hours per chapter
+      status: 'available',
     };
 
     return {
@@ -247,19 +266,19 @@ export class QuestGenerator {
    * @param questContext - Context about the quest
    * @param chapterNumber - Chapter number in sequence
    * @param tone - Campaign tone
-   * @returns Promise resolving to QuestChapter
+   * @returns Promise resolving to GeneratedQuestChapter
    */
   async generateChapter(
     questContext: string,
     chapterNumber: number,
     tone: CampaignTone
-  ): Promise<QuestChapter>;
-  async generateChapter(options: ChapterGenerationOptions): Promise<QuestChapter>;
+  ): Promise<GeneratedQuestChapter>;
+  async generateChapter(options: ChapterGenerationOptions): Promise<GeneratedQuestChapter>;
   async generateChapter(
     questContextOrOptions: string | ChapterGenerationOptions,
     chapterNumber?: number,
     tone?: CampaignTone
-  ): Promise<QuestChapter> {
+  ): Promise<GeneratedQuestChapter> {
     let options: ChapterGenerationOptions;
 
     if (typeof questContextOrOptions === 'string') {
@@ -375,9 +394,11 @@ export class QuestGenerator {
       objectives.push({
         id: `obj_${Date.now()}_${i}`,
         description: await this.customizeObjectiveDescription(description, options.chapterContext, type),
+        type: type,
+        target: 'target',
+        quantity: 1,
         completed: false,
         optional: i > 0 && Math.random() > 0.7, // First objective is never optional
-        hints: await this.generateObjectiveHints(description, options.level),
       });
     }
 
@@ -389,9 +410,9 @@ export class QuestGenerator {
    *
    * @param level - Character level for scaling
    * @param questType - Type of quest
-   * @returns Promise resolving to QuestReward
+   * @returns Promise resolving to QuestRewards
    */
-  async generateRewards(level: number, questType: QuestType): Promise<QuestReward> {
+  async generateRewards(level: number, questType: QuestType): Promise<QuestRewards> {
     const baseRewards = this.calculateRewards(this.getDifficultyForLevel(level), level);
 
     // Adjust rewards based on quest type
@@ -399,7 +420,6 @@ export class QuestGenerator {
       main: 1.5,
       side: 1.0,
       optional: 0.75,
-      hidden: 1.25,
     };
 
     const multiplier = typeMultipliers[questType];
@@ -407,7 +427,8 @@ export class QuestGenerator {
     return {
       xp: Math.round(baseRewards.xp * multiplier),
       gold: Math.round(baseRewards.gold * multiplier),
-      items: questType === 'main' ? this.generateRewardItems(level) : undefined,
+      items: questType === 'main' ? this.generateRewardItems(level) : [],
+      reputation: [],
     };
   }
 
@@ -418,10 +439,10 @@ export class QuestGenerator {
    * @param tone - Campaign tone
    * @returns Promise resolving to array of StoryBeat
    */
-  async generateStoryBeats(chapter: QuestChapter, tone: CampaignTone): Promise<StoryBeat[]>;
+  async generateStoryBeats(chapter: GeneratedQuestChapter, tone: CampaignTone): Promise<StoryBeat[]>;
   async generateStoryBeats(options: StoryBeatGenerationOptions): Promise<StoryBeat[]>;
   async generateStoryBeats(
-    chapterOrOptions: QuestChapter | StoryBeatGenerationOptions,
+    chapterOrOptions: GeneratedQuestChapter | StoryBeatGenerationOptions,
     tone?: CampaignTone
   ): Promise<StoryBeat[]> {
     let options: StoryBeatGenerationOptions;
@@ -469,7 +490,7 @@ export class QuestGenerator {
         `In these troubled times, even the desperate seek aid. ${quest.description}`,
         `A grim task awaits those willing to face the darkness of ${quest.name}.`,
       ],
-      mysterious: [
+      serious: [
         `Strange tidings bring whispers of ${quest.name}. What secrets lie beneath?`,
         `${quest.questGiver ?? 'An enigmatic contact'} approaches with cryptic words about ${quest.name}.`,
         `The threads of fate intertwine around ${quest.name}. Will you pull them?`,
@@ -479,10 +500,15 @@ export class QuestGenerator {
         `Adventure calls in the most unexpected way. ${quest.questGiver ?? 'Someone'} has quite the tale to share!`,
         `Oh, what fun awaits! ${quest.name} promises surprises at every turn.`,
       ],
-      gritty: [
+      lighthearted: [
         `Another job, another coin. ${quest.name} pays well, they say.`,
         `The work is hard, but the pay is harder. ${quest.questGiver ?? 'The contract'} mentions ${quest.name}.`,
         `Nobody said it would be easy. ${quest.name} is worth the risk.`,
+      ],
+      horror: [
+        `Darkness awaits. ${quest.name} calls to those who dare.`,
+        `Fear spreads as ${quest.questGiver ?? 'a shadowed figure'} speaks of ${quest.name}.`,
+        `The unknown beckons. ${quest.name} demands courage.`,
       ],
     };
 
@@ -509,7 +535,7 @@ export class QuestGenerator {
         `Finished. ${quest.name} claimed its price. Perhaps some things are better left undone.`,
         `${quest.name} is resolved, but the shadows remember. This will have consequences.`,
       ],
-      mysterious: [
+      serious: [
         `The pieces fall into place. ${quest.name} concludes, but questions remain.`,
         `One mystery solved, but others emerge. ${quest.name} was merely the beginning.`,
         `The veil parts slightly. ${quest.name} has ended, revealing deeper truths.`,
@@ -519,10 +545,15 @@ export class QuestGenerator {
         `All's well that ends well! ${quest.name} finishes with a flourish!`,
         `How delightful! ${quest.name} is complete, leaving smiles all around!`,
       ],
-      gritty: [
+      lighthearted: [
         `The job's done. ${quest.name} paid out, and that's what matters.`,
         `Another day, another completed contract. ${quest.name} is finished.`,
         `Survived and paid. ${quest.name} is done. Time to move on.`,
+      ],
+      horror: [
+        `The horror ends... for now. ${quest.name} is complete, but the scars remain.`,
+        `${quest.name} concludes, but nightmares persist. Rest if you dare.`,
+        `Done. ${quest.name} is over, but something watches from the shadows.`,
       ],
     };
 
@@ -551,29 +582,23 @@ export class QuestGenerator {
         optional: ['The Seance', 'Midnight Visitor', 'The Abandoned Manor'],
         hidden: ['The Cult\'s Secret', 'The Dark Passenger', 'What Lurks Below'],
       },
-      'sci-fi': {
-        main: ['The Quantum Paradox', 'Rogue AI Protocol', 'The Last Starship', 'Galactic Convergence'],
-        side: ['Cargo Run Alpha', 'Station Maintenance', 'The Derelict Signal'],
-        optional: ['The AI\'s Request', 'Hidden Cache', 'The Time Anomaly'],
-        hidden: ['The Conspiracy', 'Double Agent Protocol', 'The Hidden Fleet'],
+      mystery: {
+        main: ['The Grand Conspiracy', 'Secrets of the Past', 'The Missing Key', 'Truth Unveiled'],
+        side: ['The Vanished Scholar', 'Cryptic Messages', 'The Hidden Room'],
+        optional: ['A Curious Letter', 'The Midnight Meeting', 'Whispers in the Library'],
+        hidden: ['The Secret Society', 'The Double Agent', 'The Hidden Truth'],
       },
-      'post-apocalyptic': {
-        main: ['The Last Hope', 'Water Wars', 'The Sanctuary Quest', 'Rebuilding Tomorrow'],
-        side: ['Supply Run', 'The Lost Cache', 'Raiders\' Bane'],
-        optional: ['The Old World Ruins', 'A Mysterious Signal', 'The Lone Survivor'],
-        hidden: ['The Underground Network', 'The Government Remnant', 'Secret Technology'],
+      political: {
+        main: ['The Throne\'s Shadow', 'Web of Intrigue', 'The Crown\'s Gambit', 'A Kingdom Divided'],
+        side: ['The Diplomat\'s Request', 'Court Secrets', 'The Noble\'s Favor'],
+        optional: ['A Noble\'s Request', 'The Council Meeting', 'Whispers at Court'],
+        hidden: ['The Conspiracy Deepens', 'The Traitor Revealed', 'The True Power'],
       },
-      steampunk: {
-        main: ['The Clockwork Conspiracy', 'The Airship Armada', 'The Inventor\'s Legacy', 'Steam and Steel'],
-        side: ['Gearbox Maintenance', 'The Missing Blueprint', 'Airship Cargo Run'],
-        optional: ['The Automaton Tournament', 'The Exposition Mystery', 'Underground Market'],
-        hidden: ['The Guild\'s Secret', 'The Master Artificer', 'Cogwork Shadows'],
-      },
-      pirate: {
-        main: ['The Treasure of Skull Island', 'The Kraken\'s Curse', 'The Pirate King\'s Legacy', 'The Seven Seas'],
-        side: ['The Smuggler\'s Run', 'Mutiny on the Bounty', 'The Lost Galleon'],
-        optional: ['The Mermaid\'s Song', 'Davy Jones\' Locker', 'The Hidden Cove'],
-        hidden: ['The Pirate Code', 'The Double Cross', 'The Navy Spy'],
+      exploration: {
+        main: ['The Lost Expedition', 'Beyond the Horizon', 'The Ancient Map', 'Into the Unknown'],
+        side: ['The Missing Scout', 'The Uncharted Path', 'The Hidden Valley'],
+        optional: ['A Strange Landmark', 'The Ruined Tower', 'The Forgotten Path'],
+        hidden: ['The Secret Route', 'The Hidden Treasure', 'The True Destination'],
       },
     };
 
@@ -610,7 +635,7 @@ export class QuestGenerator {
    * @param level - Character level
    * @returns Quest reward structure
    */
-  calculateRewards(difficulty: string, level: number): QuestReward {
+  calculateRewards(difficulty: string, level: number): QuestRewards {
     const difficultyMultipliers: Record<string, number> = {
       easy: 1.0,
       medium: 1.5,
@@ -627,6 +652,8 @@ export class QuestGenerator {
     return {
       xp: Math.round(baseXP * multiplier),
       gold: Math.round(baseGold * multiplier),
+      items: [],
+      reputation: [],
     };
   }
 
@@ -673,7 +700,6 @@ export class QuestGenerator {
       main: 'A pivotal quest that shapes the fate of the realm.',
       side: 'An additional task that offers valuable rewards.',
       optional: 'An optional challenge for those seeking extra glory.',
-      hidden: 'A secret undertaking known only to a select few.',
     };
 
     const baseDescription = typeDescriptions[options.type];
@@ -687,9 +713,10 @@ export class QuestGenerator {
     const chapterNames: Record<CampaignTone, string[]> = {
       heroic: ['The Beginning', 'Rising Action', 'The Challenge', 'The Turning Point', 'Triumphant Finale'],
       dark: ['Dark Omens', 'Growing Shadows', 'The Abyss', 'Descent', 'The Final Darkness'],
-      mysterious: ['First Clues', 'Deeper Mystery', 'Revelations', 'The Hidden Truth', 'Answers'],
+      serious: ['First Clues', 'Deeper Investigation', 'Revelations', 'The Hidden Truth', 'Answers'],
       whimsical: ['A Curious Start', 'Delightful Discoveries', 'The Puzzle Pieces', 'Almost There!', 'The Grand Finale'],
-      gritty: ['The Job', 'Complications', 'Getting Paid', 'Loose Ends', 'Final Payoff'],
+      lighthearted: ['The Start', 'Getting Involved', 'The Challenge', 'Progress Made', 'Final Success'],
+      horror: ['The First Sign', 'Growing Dread', 'The Terror', 'The Nightmare', 'The End of Horror'],
     };
 
     const names = chapterNames[tone];
@@ -804,7 +831,7 @@ export class QuestGenerator {
    * Generate a single story beat
    */
   private async generateSingleStoryBeat(
-    chapter: QuestChapter,
+    chapter: GeneratedQuestChapter,
     beatType: StoryBeat['type'],
     tone: CampaignTone
   ): Promise<StoryBeat> {
@@ -812,37 +839,42 @@ export class QuestGenerator {
       reveal: {
         heroic: ['The truth behind the quest is revealed!', 'A hidden ally emerges from the shadows.'],
         dark: ['The horrible truth cannot be unseen.', 'What you feared most is confirmed.'],
-        mysterious: ['The puzzle pieces finally align.', 'A secret long buried comes to light.'],
+        serious: ['The puzzle pieces finally align.', 'A secret long buried comes to light.'],
         whimsical: ['What a delightful discovery!', 'The most unexpected thing happens!'],
-        gritty: ['The facts finally add up.', 'Now you know the real story.'],
+        lighthearted: ['The facts finally add up.', 'Now you know the real story.'],
+        horror: ['A terrible secret is unveiled.', 'The darkness whispers its truth.'],
       },
       consequence: {
         heroic: ['Your actions have inspired others to act!', 'The tide turns in your favor.'],
         dark: ['The cost of your choices becomes clear.', 'Consequences ripple outward.'],
-        mysterious: ['Events have been set in motion.', 'The web of fate grows more complex.'],
+        serious: ['Events have been set in motion.', 'The web of fate grows more complex.'],
         whimsical: ['Everything works out perfectly!', 'A happy consequence emerges!'],
-        gritty: ['The fallout is immediate and costly.', 'You\'ll be dealing with this for a while.'],
+        lighthearted: ['The fallout is immediate but manageable.', 'You\'ll be dealing with this for a while.'],
+        horror: ['The darkness spreads.', 'Every action has a dark cost.'],
       },
       twist: {
         heroic: ['An unexpected ally becomes an enemy!', 'The real villain is revealed!'],
         dark: ['Your ally was the traitor all along.', 'Nothing was as it seemed.'],
-        mysterious: ['The obvious answer was wrong all along.', 'A new perspective changes everything.'],
+        serious: ['The obvious answer was wrong all along.', 'A new perspective changes everything.'],
         whimsical: ['Plot twist! And it\'s wonderful!', 'Surprise! But a good surprise!'],
-        gritty: ['The job was a setup from the start.', 'You were played from day one.'],
+        lighthearted: ['The job was more complex than expected.', 'You were played, but you can recover.'],
+        horror: ['The true horror is revealed.', 'What you thought was safe is not.'],
       },
       milestone: {
         heroic: ['A major victory is achieved!', 'Progress toward the goal is made.'],
         dark: ['A small victory, at great cost.', 'You survive to fight another day.'],
-        mysterious: ['One mystery solved, many remain.', 'A significant piece of the puzzle.'],
+        serious: ['One mystery solved, many remain.', 'A significant piece of the puzzle.'],
         whimsical: ['Hooray! You did it!', 'A wonderful milestone reached!'],
-        gritty: ['One step closer to getting paid.', 'At least that part is done.'],
+        lighthearted: ['One step closer to the goal.', 'At least that part is done.'],
+        horror: ['You live, for now.', 'The nightmare pauses, but does not end.'],
       },
       climax: {
         heroic: ['The final confrontation awaits!', 'Everything has led to this moment!'],
         dark: ['The darkness must be faced.', 'The ultimate test is here.'],
-        mysterious: ['All threads converge at last.', 'The final mystery unfolds.'],
+        serious: ['All threads converge at last.', 'The final mystery unfolds.'],
         whimsical: ['The grand finale begins!', 'Time for the big finish!'],
-        gritty: ['Time to finish the job.', 'The final showdown approaches.'],
+        lighthearted: ['Time to finish this.', 'The final showdown approaches.'],
+        horror: ['The horror reaches its peak.', 'The nightmare must end.'],
       },
     };
 
@@ -887,7 +919,7 @@ export class QuestGenerator {
   /**
    * Extract unique locations from chapters and provided list
    */
-  private extractUniqueLocations(chapters: QuestChapter[], existingLocations: string[]): string[] {
+  private extractUniqueLocations(chapters: GeneratedQuestChapter[], existingLocations: string[]): string[] {
     const locations = new Set<string>(existingLocations);
     // In a full implementation, we'd extract locations from chapter descriptions
     return Array.from(locations);

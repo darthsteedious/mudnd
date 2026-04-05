@@ -586,7 +586,7 @@ export class CampaignGenerator {
    */
   private createQuestLine(
     id: string,
-    questData: { title: string; description: string; objectives: QuestObjective[]; rewards: { xp: number; gold: number } },
+    questData: { title: string; description: string; objectives: Array<{ description: string }>; rewards: { xp: number; gold: number } },
     type: 'main' | 'side',
     minLevel: number
   ): QuestLine {
@@ -596,7 +596,14 @@ export class CampaignGenerator {
     const chapters: QuestChapter[] = questData.objectives.map((obj, index) => ({
       id: `chapter_${questId}_${index}`,
       name: obj.description.substring(0, 50),
-      objectives: [obj],
+      objectives: [{
+        id: `obj_${questId}_${index}`,
+        description: obj.description,
+        type: 'explore' as const,
+        target: 'unknown',
+        quantity: 1,
+        optional: false,
+      }],
       npcs: [],
       locations: [],
       storyBeats: [],

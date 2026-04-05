@@ -21,6 +21,7 @@
     { "path": "./packages/core-engine" },
     { "path": "./packages/dnd-engine" },
     { "path": "./packages/cli-client" },
-    { "path": "./packages/web-client" }
+    { "path": "./packages/web-client" },
+    { "path": "./packages/multiplayer" }
   ]
 }

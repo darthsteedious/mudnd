@@ -18,7 +18,7 @@ export class Parser {
 
   private readonly commandMap: Record<string, CommandType> = {
     look: 'look',
-    examine: 'look',
+    examine: 'examine',
     go: 'move',
     move: 'move',
     walk: 'move',
@@ -32,7 +32,15 @@ export class Parser {
     take: 'take',
     get: 'take',
     drop: 'drop',
+    wait: 'wait',
+    rest: 'wait',
     say: 'say',
+    talk: 'talk',
+    speak: 'talk',
+    attack: 'attack',
+    hit: 'attack',
+    kill: 'attack',
+    use: 'use',
     help: 'help',
     quit: 'quit',
     exit: 'quit'

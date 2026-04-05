@@ -20,7 +20,7 @@ export class Server {
   private readonly host: string;
 
   constructor(options: ServerOptions = {}) {
-    this.port = options.port ?? 3000;
+    this.port = options.port ?? 6104;
     this.host = options.host ?? 'localhost';
 
     this.app = express();
@@ -33,8 +33,8 @@ export class Server {
   }
 
   private setupRoutes(): void {
-    // Serve static files from client directory
-    const clientPath = join(__dirname, '../client');
+    // Serve static files from client directory (dist/client after build)
+    const clientPath = join(__dirname, 'client');
     this.app.use(express.static(clientPath));
 
     // Health check

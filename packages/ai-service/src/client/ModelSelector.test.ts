@@ -14,7 +14,7 @@ describe('ModelSelector', () => {
 
     it('should use default model when not specified', () => {
       const selector = new ModelSelector();
-      expect(selector.getDefaultModel()).toBe('qwen3.5:9b');
+      expect(selector.getDefaultModel()).toBe('glm-5:cloud');
     });
 
     it('should accept custom default model', () => {
@@ -45,7 +45,7 @@ describe('ModelSelector', () => {
       expect(selector.getPreference('room-description')?.preferred).toBe('override-model');
 
       // Default config should remain for other tasks
-      expect(selector.getPreference('npc-dialogue')?.preferred).toBe('qwen3.5:27b');
+      expect(selector.getPreference('npc-dialogue')?.preferred).toBe('glm-5:cloud');
       expect(selector.getPreference('combat-narration')?.preferred).toBe('glm-5:cloud');
     });
   });
@@ -54,18 +54,18 @@ describe('ModelSelector', () => {
     it('should return preferred model when no available models specified', () => {
       const selector = new ModelSelector();
 
-      expect(selector.selectModel('room-description')).toBe('qwen3.5:9b');
-      expect(selector.selectModel('npc-dialogue')).toBe('qwen3.5:27b');
+      expect(selector.selectModel('room-description')).toBe('glm-5:cloud');
+      expect(selector.selectModel('npc-dialogue')).toBe('glm-5:cloud');
       expect(selector.selectModel('combat-narration')).toBe('glm-5:cloud');
-      expect(selector.selectModel('world-building')).toBe('qwen3.5:27b');
+      expect(selector.selectModel('world-building')).toBe('glm-5:cloud');
     });
 
     it('should return preferred model when it is available', () => {
       const selector = new ModelSelector();
-      const availableModels = ['qwen3.5:9b', 'qwen3.5:27b', 'glm-5:cloud'];
+      const availableModels = ['glm-5:cloud', 'qwen3.5:9b', 'qwen3.5:27b'];
 
-      expect(selector.selectModel('room-description', availableModels)).toBe('qwen3.5:9b');
-      expect(selector.selectModel('npc-dialogue', availableModels)).toBe('qwen3.5:27b');
+      expect(selector.selectModel('room-description', availableModels)).toBe('glm-5:cloud');
+      expect(selector.selectModel('npc-dialogue', availableModels)).toBe('glm-5:cloud');
       expect(selector.selectModel('combat-narration', availableModels)).toBe('glm-5:cloud');
     });
 
@@ -127,7 +127,7 @@ describe('ModelSelector', () => {
       const selector = new ModelSelector();
 
       // Initial selection
-      expect(selector.selectModel('room-description')).toBe('qwen3.5:9b');
+      expect(selector.selectModel('room-description')).toBe('glm-5:cloud');
 
       // Change preference
       selector.setPreference('room-description', 'new-model', 'fallback-model');
@@ -179,7 +179,7 @@ describe('ModelSelector', () => {
       const selector = new ModelSelector();
 
       const pref = selector.getPreference('room-description');
-      expect(pref).toEqual({ preferred: 'qwen3.5:9b' });
+      expect(pref).toEqual({ preferred: 'glm-5:cloud' });
     });
 
     it('should return undefined for unconfigured task', () => {
@@ -212,7 +212,7 @@ describe('ModelSelector', () => {
 
     it('should return default default model when not specified', () => {
       const selector = new ModelSelector();
-      expect(selector.getDefaultModel()).toBe('qwen3.5:9b');
+      expect(selector.getDefaultModel()).toBe('glm-5:cloud');
     });
   });
 
@@ -239,14 +239,14 @@ describe('ModelSelector', () => {
   });
 
   describe('default model mapping', () => {
-    it('should have room-description mapped to qwen3.5:9b', () => {
+    it('should have room-description mapped to glm-5:cloud', () => {
       const selector = new ModelSelector();
-      expect(selector.getPreference('room-description')).toEqual({ preferred: 'qwen3.5:9b' });
+      expect(selector.getPreference('room-description')).toEqual({ preferred: 'glm-5:cloud' });
     });
 
-    it('should have npc-dialogue mapped to qwen3.5:27b', () => {
+    it('should have npc-dialogue mapped to glm-5:cloud', () => {
       const selector = new ModelSelector();
-      expect(selector.getPreference('npc-dialogue')).toEqual({ preferred: 'qwen3.5:27b' });
+      expect(selector.getPreference('npc-dialogue')).toEqual({ preferred: 'glm-5:cloud' });
     });
 
     it('should have combat-narration mapped to glm-5:cloud', () => {
@@ -254,24 +254,24 @@ describe('ModelSelector', () => {
       expect(selector.getPreference('combat-narration')).toEqual({ preferred: 'glm-5:cloud' });
     });
 
-    it('should have quest-generation mapped to qwen3.5:9b', () => {
+    it('should have quest-generation mapped to glm-5:cloud', () => {
       const selector = new ModelSelector();
-      expect(selector.getPreference('quest-generation')).toEqual({ preferred: 'qwen3.5:9b' });
+      expect(selector.getPreference('quest-generation')).toEqual({ preferred: 'glm-5:cloud' });
     });
 
-    it('should have item-flavor mapped to qwen3.5:9b', () => {
+    it('should have item-flavor mapped to glm-5:cloud', () => {
       const selector = new ModelSelector();
-      expect(selector.getPreference('item-flavor')).toEqual({ preferred: 'qwen3.5:9b' });
+      expect(selector.getPreference('item-flavor')).toEqual({ preferred: 'glm-5:cloud' });
     });
 
-    it('should have validation mapped to qwen3.5:9b', () => {
+    it('should have validation mapped to glm-5:cloud', () => {
       const selector = new ModelSelector();
-      expect(selector.getPreference('validation')).toEqual({ preferred: 'qwen3.5:9b' });
+      expect(selector.getPreference('validation')).toEqual({ preferred: 'glm-5:cloud' });
     });
 
-    it('should have world-building mapped to qwen3.5:27b', () => {
+    it('should have world-building mapped to glm-5:cloud', () => {
       const selector = new ModelSelector();
-      expect(selector.getPreference('world-building')).toEqual({ preferred: 'qwen3.5:27b' });
+      expect(selector.getPreference('world-building')).toEqual({ preferred: 'glm-5:cloud' });
     });
   });
 });

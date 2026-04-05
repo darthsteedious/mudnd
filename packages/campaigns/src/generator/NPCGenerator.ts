@@ -229,7 +229,7 @@ export class NPCGenerator {
       // Attempt to use AI service for generation
       const response = await this.aiService.generateRoom({
         name: npc.name ?? 'Unknown',
-        type: 'backstory',
+        type: 'house', // Use a generic room type for backstory context
       });
 
       // Use the response or generate a fallback
@@ -238,8 +238,8 @@ export class NPCGenerator {
       }
 
       return this.generateFallbackBackstory(npc, theme);
-    } catch (error) {
-      console.error('Backstory generation failed:', error instanceof Error ? error.message : 'Unknown error');
+    } catch {
+      // AI generation failed, use fallback
       return this.generateFallbackBackstory(npc, theme);
     }
   }
